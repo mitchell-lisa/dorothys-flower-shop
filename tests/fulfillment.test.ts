@@ -8,6 +8,8 @@ import {
   apliiqAuthorization,
   apliiqBody,
   claimEvent,
+  completeEvent,
+  releaseEvent,
   fulfillPaidSession,
   handlePrintfulWebhook,
   handleStripeWebhook,
@@ -208,10 +210,146 @@ test("printful webhook sends tracking mail only after a valid signature", async 
   assert.equal(seen[0], "https://api.resend.com/emails");
 });
 
-test("idempotency claim is stable without redis", async () => {
+test("a lease is not the same thing as a finished event", async () => {
   resetIdempotencyForTests();
   assert.equal(await claimEvent("evt_once", {}, fetch), "new");
+  assert.equal(await claimEvent("evt_once", {}, fetch), "in_progress");
+  await releaseEvent("evt_once", {}, fetch);
+  assert.equal(await claimEvent("evt_once", {}, fetch), "new");
+  await completeEvent("evt_once", {}, fetch);
   assert.equal(await claimEvent("evt_once", {}, fetch), "duplicate");
+});
+
+test("redis keeps a short lease until the work is finished", async () => {
+  resetIdempotencyForTests();
+  const store = new Map<string, string>();
+  const calls: string[] = [];
+  const fetchImpl = (async (input: string | URL) => {
+    const url = String(input);
+    calls.push(url);
+    const json = (result: string | number | null) => new Response(JSON.stringify({ result }), { status: 200 });
+    if (url.includes("/get/")) {
+      const key = decodeURIComponent(url.split("/get/")[1]);
+      return json(store.get(key) ?? null);
+    }
+    if (url.includes("/set/")) {
+      const key = decodeURIComponent(url.split("/set/")[1].split("/")[0]);
+      const params = new URLSearchParams(url.split("?")[1] || "");
+      if (params.has("NX") && store.has(key)) return json(null);
+      store.set(key, "1");
+      return json("OK");
+    }
+    if (url.includes("/del/")) {
+      const key = decodeURIComponent(url.split("/del/")[1]);
+      store.delete(key);
+      return json(1);
+    }
+    throw new Error(url);
+  }) as typeof fetch;
+  const redisEnv = { UPSTASH_REDIS_REST_URL: "https://redis.example", UPSTASH_REDIS_REST_TOKEN: "tok" };
+  assert.equal(await claimEvent("evt_r", redisEnv, fetchImpl), "new");
+  assert.equal(calls.some((url) => url.includes("EX=600")), true);
+  assert.equal(calls.some((url) => url.includes("EX=2592000")), false);
+  assert.equal(await claimEvent("evt_r", redisEnv, fetchImpl), "in_progress");
+  await completeEvent("evt_r", redisEnv, fetchImpl);
+  assert.equal([...store.keys()].some((key) => key.includes("done")), true);
+  assert.equal([...store.keys()].some((key) => key.includes("lease")), false);
+  assert.equal(await claimEvent("evt_r", redisEnv, fetchImpl), "duplicate");
+});
+
+test("a failed printful confirmation is a hold, not a successful submission", async () => {
+  resetIdempotencyForTests();
+  const sent: string[] = [];
+  const fetchImpl = (async (input: string | URL) => {
+    const url = String(input);
+    sent.push(url);
+    if (url.endsWith("/v2/orders")) return new Response(JSON.stringify({ data: { id: 55 } }), { status: 200 });
+    if (url.includes("/confirmation")) return new Response("no", { status: 422 });
+    if (url.includes("api.resend.com")) return new Response(JSON.stringify({ id: "email_ops" }), { status: 200 });
+    return new Response("no", { status: 500 });
+  }) as typeof fetch;
+  const onlyMarine: SessionLike = {
+    ...session,
+    id: "cs_test_confirm",
+    metadata: metadataForLines([{ slug: "the-marine", qty: 1 }]),
+  };
+  const report = await fulfillPaidSession(onlyMarine, {
+    env: {
+      PRINTFUL_API_KEY: "pk_test",
+      PRINTFUL_CONFIRM_ORDERS: "true",
+      PRINTFUL_VARIANT_THE_MARINE: "sync:1001",
+      RESEND_API_KEY: "re_test",
+      OPS_EMAIL: "ops@example.com",
+    },
+    fetchImpl,
+  });
+  assert.equal(report.printful?.mode, "rejected");
+  assert.equal(report.printful?.reason, "confirm_failed");
+  assert.equal(report.printful?.confirmed, false);
+  assert.equal(report.printful?.transient, false);
+  assert.notEqual(report.mode, "submitted");
+  assert.equal(report.alerts.some((alert) => alert.includes("confirm_failed")), true);
+  assert.equal(sent.some((url) => url.includes("api.resend.com")), true);
+});
+
+test("a failed tracking email releases the claim so the next delivery can send it", async () => {
+  resetIdempotencyForTests();
+  const raw = JSON.stringify({
+    type: "package_shipped",
+    data: {
+      shipment: { carrier: "USPS", tracking_number: "940099", tracking_url: "https://track.example/940099" },
+      order: { external_id: "cs_test_session", recipient: { email: "ada@example.com", name: "Ada Byron" } },
+    },
+  });
+  const secret = "pf_secret";
+  const signature = createHmac("sha256", secret).update(raw).digest("hex");
+  const env = { PRINTFUL_WEBHOOK_SECRET: secret, RESEND_API_KEY: "re_test" };
+  const failed = await handlePrintfulWebhook(raw, signature, env, (async () => new Response("no", { status: 503 })) as typeof fetch);
+  assert.equal(failed.status, 500);
+  assert.equal(failed.body.email, "failed");
+  const sent = await handlePrintfulWebhook(
+    raw,
+    signature,
+    env,
+    (async () => new Response(JSON.stringify({ id: "email_2" }), { status: 200 })) as typeof fetch,
+  );
+  assert.equal(sent.status, 200);
+  assert.equal(sent.body.email, "sent");
+  const again = await handlePrintfulWebhook(
+    raw,
+    signature,
+    env,
+    (async () => new Response(JSON.stringify({ id: "email_3" }), { status: 200 })) as typeof fetch,
+  );
+  assert.equal(again.status, 200);
+  assert.equal(again.body.duplicate, true);
+});
+
+test("a thrown tracking send also releases the claim", async () => {
+  resetIdempotencyForTests();
+  const raw = JSON.stringify({
+    type: "shipment_sent",
+    data: {
+      tracking_number: "1Z999",
+      carrier: "UPS",
+      email: "ada@example.com",
+      external_id: "cs_throw",
+    },
+  });
+  const secret = "pf_secret";
+  const signature = createHmac("sha256", secret).update(raw).digest("hex");
+  const env = { PRINTFUL_WEBHOOK_SECRET: secret, RESEND_API_KEY: "re_test" };
+  const thrown = await handlePrintfulWebhook(raw, signature, env, (async () => {
+    throw new Error("network down");
+  }) as typeof fetch);
+  assert.equal(thrown.status, 500);
+  const sent = await handlePrintfulWebhook(
+    raw,
+    signature,
+    env,
+    (async () => new Response(JSON.stringify({ id: "email_4" }), { status: 200 })) as typeof fetch,
+  );
+  assert.equal(sent.body.email, "sent");
 });
 
 test("shopper copy has no provider leaks or dash characters", () => {

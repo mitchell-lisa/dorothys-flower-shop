@@ -110,10 +110,17 @@ const US_STATES: Record<string, string> = {
   WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
 };
 
-const memoryClaims = new Set<string>();
+const memoryLeases = new Set<string>();
+const memoryDone = new Set<string>();
+
+/** In-flight work. Long enough for a supplier call, short enough that a dead invocation can be retried. */
+const LEASE_SECONDS = 600;
+/** Completed work. Stripe and Printful retry for days, so the done mark has to outlast that. */
+const DONE_SECONDS = 2_592_000;
 
 export function resetIdempotencyForTests() {
-  memoryClaims.clear();
+  memoryLeases.clear();
+  memoryDone.clear();
 }
 
 export function metadataForLines(lines: { slug: string; qty: number }[]): Record<string, string> {
@@ -488,15 +495,27 @@ async function submitPrintful(
       ? `https://api.printful.com/v2/orders/${id}/confirmation`
       : `https://api.printful.com/orders/${id}/confirm`;
     const confirm = await fetchImpl(url, { method: "POST", headers });
+    if (!confirm.ok) {
+      return {
+        provider: "printful",
+        mode: "rejected",
+        reason: "confirm_failed",
+        version,
+        id,
+        confirmed: false,
+        confirmation: "held",
+        status: confirm.status,
+        transient: confirm.status >= 500,
+      };
+    }
     return {
       provider: "printful",
       mode: "submitted",
       version,
       id,
-      confirmed: confirm.ok,
-      confirmation: confirm.ok ? "confirmed" : "held",
+      confirmed: true,
+      confirmation: "confirmed",
       status: confirm.status,
-      transient: !confirm.ok && confirm.status >= 500,
     };
   }
   return { provider: "printful", mode: "submitted", version, id, confirmed: false, confirmation: "held" };
@@ -636,37 +655,76 @@ export async function fulfillPaidSession(
   return report;
 }
 
-export async function claimEvent(id: string, env: Env, fetchImpl: FetchImpl): Promise<"new" | "duplicate"> {
+export type Claim = "new" | "duplicate" | "in_progress";
+
+function redisBase(env: Env): { url: string; token: string } | null {
   const url = env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
   const token = env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) {
+  if (!url || !token) return null;
+  return { url, token };
+}
+
+function redisKey(kind: "lease" | "done", id: string) {
+  return encodeURIComponent(`dfs:${kind}:${id}`);
+}
+
+function redisHeaders(token: string) {
+  return { Authorization: `Bearer ${token}` };
+}
+
+async function redisCommand(
+  env: Env,
+  fetchImpl: FetchImpl,
+  path: string,
+  method: "GET" | "POST",
+): Promise<{ result?: string | number | null } | null> {
+  const redis = redisBase(env);
+  if (!redis) return null;
+  const response = await fetchImpl(`${redis.url}${path}`, { method, headers: redisHeaders(redis.token) });
+  if (!response.ok) return null;
+  return (await response.json()) as { result?: string | number | null };
+}
+
+/**
+ * A lease means "someone is working on this." A done mark means "it finished."
+ * They are different keys so a crashed worker does not block the paid order for a month.
+ */
+export async function claimEvent(id: string, env: Env, fetchImpl: FetchImpl): Promise<Claim> {
+  if (redisBase(env)) {
     try {
-      const response = await fetchImpl(`${url}/set/dfs:evt:${encodeURIComponent(id)}/1?NX=true&EX=2592000`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (response.ok) {
-        const data = (await response.json()) as { result?: string | null };
-        return data.result === "OK" ? "new" : "duplicate";
-      }
+      const done = await redisCommand(env, fetchImpl, `/get/${redisKey("done", id)}`, "GET");
+      if (done && done.result) return "duplicate";
+      const lease = await redisCommand(
+        env,
+        fetchImpl,
+        `/set/${redisKey("lease", id)}/1?NX=true&EX=${LEASE_SECONDS}`,
+        "POST",
+      );
+      if (lease) return lease.result === "OK" ? "new" : "in_progress";
     } catch {
-      /* fall through to the process-local claim */
+      /* fall through to the process-local lease */
     }
   }
-  if (memoryClaims.has(id)) return "duplicate";
-  memoryClaims.add(id);
+  if (memoryDone.has(id)) return "duplicate";
+  if (memoryLeases.has(id)) return "in_progress";
+  memoryLeases.add(id);
   return "new";
 }
 
+/** Drop the lease only. The event can be claimed again. */
 export async function releaseEvent(id: string, env: Env, fetchImpl: FetchImpl) {
-  memoryClaims.delete(id);
-  const url = env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
-  const token = env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return;
-  await fetchImpl(`${url}/del/dfs:evt:${encodeURIComponent(id)}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-  }).catch(() => undefined);
+  memoryLeases.delete(id);
+  if (!redisBase(env)) return;
+  await redisCommand(env, fetchImpl, `/del/${redisKey("lease", id)}`, "POST").catch(() => undefined);
+}
+
+/** Record success, then drop the lease. A retry after this is a duplicate. */
+export async function completeEvent(id: string, env: Env, fetchImpl: FetchImpl) {
+  memoryLeases.delete(id);
+  memoryDone.add(id);
+  if (!redisBase(env)) return;
+  await redisCommand(env, fetchImpl, `/set/${redisKey("done", id)}/1?EX=${DONE_SECONDS}`, "POST").catch(() => undefined);
+  await redisCommand(env, fetchImpl, `/del/${redisKey("lease", id)}`, "POST").catch(() => undefined);
 }
 
 export async function sendTrackingEmail(
@@ -721,6 +779,7 @@ export async function handleStripeWebhook(
   if (!eventId) return { status: 400, body: { error: "Missing event id." } };
   const claim = await claimEvent(eventId, env, fetchImpl);
   if (claim === "duplicate") return { status: 200, body: { received: true, duplicate: true } };
+  if (claim === "in_progress") return { status: 500, body: { received: false, mode: "in_progress" } };
   try {
     const report = await fulfillPaidSession(session, { env, fetchImpl });
     const transient = report.printful?.transient || report.apliiq?.transient;
@@ -728,6 +787,7 @@ export async function handleStripeWebhook(
       await releaseEvent(eventId, env, fetchImpl);
       return { status: 500, body: { received: false, mode: "retry" } };
     }
+    await completeEvent(eventId, env, fetchImpl);
     return { status: 200, body: { received: true, mode: report.mode } };
   } catch (error) {
     await releaseEvent(eventId, env, fetchImpl);
@@ -764,6 +824,21 @@ export async function handlePrintfulWebhook(
   const claimId = `printful:${notice.externalId}:${notice.tracking}`;
   const claim = await claimEvent(claimId, env, fetchImpl);
   if (claim === "duplicate") return { status: 200, body: { received: true, duplicate: true } };
-  const email = await sendTrackingEmail(notice, env, fetchImpl);
-  return { status: 200, body: { received: true, email } };
+  if (claim === "in_progress") return { status: 500, body: { received: false, mode: "in_progress" } };
+  try {
+    const email = await sendTrackingEmail(notice, env, fetchImpl);
+    if (email === "failed") {
+      await releaseEvent(claimId, env, fetchImpl);
+      return { status: 500, body: { received: false, email } };
+    }
+    await completeEvent(claimId, env, fetchImpl);
+    return { status: 200, body: { received: true, email } };
+  } catch (error) {
+    await releaseEvent(claimId, env, fetchImpl);
+    console.error(JSON.stringify({
+      event: "printful_webhook_error",
+      message: error instanceof Error ? error.message : "unknown",
+    }));
+    return { status: 500, body: { received: false } };
+  }
 }
