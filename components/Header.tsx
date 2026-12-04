@@ -2,19 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
+import { useDialogFocus } from "./useDialogFocus";
 
-/* One door now: a Menu button top-left that slides a sidebar out. The two
-   groups survive inside it: product on one side of the fold, the brand's
-   world on the other, at equal weight. */
 const SHOP = [{ href: "/shop", label: "Hats" }];
 
 const EXPLORE = [
   { href: "/about", label: "The story" },
+  { href: "/lookbook", label: "Volume One" },
   { href: "/archive", label: "The archive" },
   { href: "/garden", label: "The garden" },
-  { href: "/gnocchi", label: "Pop–Pop's gnocchi" },
+  { href: "/gnocchi", label: "Pop-Pop's gnocchi" },
   { href: "/shipping", label: "Shipping & returns" },
 ];
 
@@ -23,12 +22,11 @@ export function Header() {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  useDialogFocus(menu, navRef);
 
-  // Route change closes it.
   useEffect(() => setMenu(false), [path]);
 
-  // On the film the header is clear, white type over the flowers; the moment
-  // the page scrolls (the footer is white) it turns back into the paper bar.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -38,7 +36,6 @@ export function Header() {
 
   const clear = path === "/" && !scrolled;
 
-  // Escape closes it; body scroll locks while it is up.
   useEffect(() => {
     if (!menu) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
@@ -58,7 +55,6 @@ export function Header() {
         }`}
       >
         <div className="relative flex h-[52px] items-center justify-between gutter">
-          {/* left: the menu, three bars */}
           <button
             onClick={() => setMenu((v) => !v)}
             aria-expanded={menu}
@@ -83,7 +79,6 @@ export function Header() {
             />
           </button>
 
-          {/* centre: wordmark, set as plainly as the nav */}
           <Link
             href="/"
             aria-label="Dorothy's Flower Shop, home"
@@ -92,14 +87,12 @@ export function Header() {
             Dorothy&rsquo;s Flower Shop
           </Link>
 
-          {/* right: cart only */}
           <button onClick={() => setOpen(true)} className="label link-quiet">
             Cart <span className="tabular-nums">({count})</span>
           </button>
         </div>
       </header>
 
-      {/* backdrop, darker toward the menu so the white type reads anywhere */}
       <div
         aria-hidden
         onClick={() => setMenu(false)}
@@ -108,11 +101,13 @@ export function Header() {
         }`}
       />
 
-      {/* the sidebar */}
       <nav
+        ref={navRef}
         id="site-menu"
         aria-label="Site menu"
         aria-hidden={!menu}
+        aria-modal={menu || undefined}
+        {...(menu ? {} : { inert: true })}
         className={`fixed bottom-0 left-0 top-[52px] z-40 w-[min(20rem,85vw)] bg-transparent text-white transition-transform duration-300 ease-out ${
           menu ? "translate-x-0" : "-translate-x-full"
         }`}
@@ -123,15 +118,11 @@ export function Header() {
             ["Explore", EXPLORE],
           ].map(([title, items]) => (
             <div key={title as string} className="mb-9 last:mb-0">
-              <p className="label-sm text-white/55">{title as string}</p>
+              <p className="label text-white/70">{title as string}</p>
               <ul className="mt-4 space-y-3.5">
                 {(items as typeof SHOP).map((n) => (
                   <li key={n.href + n.label}>
-                    <Link
-                      href={n.href}
-                      tabIndex={menu ? 0 : -1}
-                      className="label link-quiet"
-                    >
+                    <Link href={n.href} className="label link-quiet">
                       {n.label}
                     </Link>
                   </li>

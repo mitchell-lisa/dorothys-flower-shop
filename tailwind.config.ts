@@ -9,15 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* Neutral ground so photography supplies every bit of colour. */
+        /* Neutral ground so photography supplies the color. The accent inks stay quiet. */
         paper: "#FFFFFF",
-        bone: "#F4F4F2", // image wells, section bands
+        bone: "#F4F4F2",
         ink: "#111111",
-        mute: "#767676", // 4.54:1 on paper — AA for body text
+        mute: "#767676",
         line: "#E3E3E0",
+        walnut: "#5B3F2A",
+        oxblood: "#5C1F1F",
+        forest: "#233D2E",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+        serif: ["var(--font-serif)", "Iowan Old Style", "Georgia", "serif"],
       },
       letterSpacing: {
         label: ".14em",

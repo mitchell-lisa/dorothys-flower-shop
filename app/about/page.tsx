@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMeta } from "@/lib/meta";
+import { storeJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The Story",
   description:
     "Before it was a flower shop, it was a feed store. Before it was a brand, it was a family. The story of Dorothy's Flower Shop, kept.",
-};
+  path: "/about",
+  image: "/archive/family-photo.webp",
+});
 
 /* The prose survives. It is the reason the brand exists. What changes is that
-   it no longer performs: no italic serif, no centred pull quotes. Small type in
+   it no longer performs: no italic serif, no centered pull quotes. Small type in
    a narrow column, with the pictures running full width around it. */
 export default function AboutPage() {
   return (
     <div className="pt-[52px]">
+      <JsonLd data={storeJsonLd()} />
       {/* full-bleed opener */}
       <section className="relative h-[70vh] min-h-[420px] w-full bg-bone">
         <Image
@@ -26,7 +32,7 @@ export default function AboutPage() {
         />
       </section>
       <div className="gutter flex items-baseline justify-between gap-4 py-3">
-        <p className="label">The story</p>
+        <h1 className="label">The story</h1>
         <p className="label text-mute">55 North Main Street, Glassboro</p>
       </div>
 
@@ -37,11 +43,11 @@ export default function AboutPage() {
           <div className="prose-quiet mt-6 text-mute">
             <p>
               Long before any of this, it was just a small place on a small street, where my
-              grandmother &mdash; we called her Mom&nbsp;Mom &mdash; arranged roses, gladiolus
+              grandmother (we called her Mom&nbsp;Mom) arranged roses, gladiolus
               and carnations into something worth taking home.
             </p>
             <p>
-              It started as a feed store, the kind of place where neighbours came in for the
+              It started as a feed store, the kind of place where neighbors came in for the
               small things and stayed for the long ones. Over time the feed gave way to
               flowers. Buckets in the back. Vases in the window. A small gift area up front
               with dish gardens, plants, and the kind of thoughtful objects you only notice
@@ -93,7 +99,7 @@ export default function AboutPage() {
           </div>
         </div>
         <p className="gutter py-3 label text-mute">
-          Plate I &mdash; the sign, 55 North Main Street
+          Plate I: the sign, 55 North Main Street
         </p>
       </section>
 
@@ -106,7 +112,7 @@ export default function AboutPage() {
             ["Craft", "Flowers cut by hand. Bouquets built from instinct. Work done well because the work mattered."],
             ["Care", "Care for the customer, the room, the small details. The kind that doesn't ask to be noticed."],
             ["Memory", "Old photographs. Handwritten receipts. The smell of cut stems and damp paper."],
-            ["Home", "A neighbourhood place. A family place. A door that closed gently behind you and meant something."],
+            ["Home", "A neighborhood place. A family place. A door that closed gently behind you and meant something."],
           ].map(([t, d]) => (
             <div key={t}>
               <dt className="label">{t}</dt>
@@ -136,7 +142,7 @@ export default function AboutPage() {
           <p className="label">And now</p>
           <p className="mt-5 text-mute">
             Dorothy&rsquo;s isn&rsquo;t only a memory. It&rsquo;s a way of making things. Going
-            forward, the shop becomes a small world of its own &mdash; flowers, objects,
+            forward, the shop becomes a small world of its own. Flowers, objects,
             clothing and writing, each one made the way Mom&nbsp;Mom would have made it:
             carefully, honestly, and only if it deserved to exist.
           </p>

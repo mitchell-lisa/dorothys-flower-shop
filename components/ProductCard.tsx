@@ -22,7 +22,7 @@ export function ProductCard({
         <div className="well aspect-[4/5] !bg-paper">
           <Image
             src={product.images.front}
-            alt={`${product.name}, ${product.colour}`}
+            alt={`${product.name}, ${product.color}`}
             fill
             sizes={sizes}
             priority={priority}
@@ -30,7 +30,7 @@ export function ProductCard({
           />
           <Image
             src={product.images.angle}
-            alt=""
+            alt={`${product.name}, three-quarter view`}
             fill
             sizes={sizes}
             className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -43,7 +43,7 @@ export function ProductCard({
         </div>
 
         <div className="mt-3">
-          <h3 className="label">{product.name}</h3>
+          <p className="label">{product.name}</p>
           <p className="mt-1 label text-mute tabular-nums">{money(product.price)}</p>
         </div>
       </Link>

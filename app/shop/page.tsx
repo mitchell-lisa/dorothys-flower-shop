@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { PRODUCTS } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Shop",
   description:
     "Eleven hats carrying the mark of Dorothy's Flower Shop: printed, patched and embroidered on trucker, twill and washed six-panel blanks.",
-};
+  path: "/shop",
+  image: "/product/the-marine-front.webp",
+});
 
 export default function ShopPage() {
   return (

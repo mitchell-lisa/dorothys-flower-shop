@@ -4,13 +4,13 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="gutter flex min-h-[70svh] flex-col items-start justify-center py-24 pt-[52px]">
-      <p className="label">Nothing here</p>
+      <h1 className="label">Nothing here</h1>
       <p className="mt-5 max-w-text text-mute">
-        That page has been put away. Families lose things. Try the shop, or the archive.
+        That page has been put away. Families lose things. The hats are still in the shop.
       </p>
       <div className="mt-8 flex flex-wrap gap-2">
-        <Link href="/shop" className="btn btn-solid">Shop</Link>
-        <Link href="/archive" className="btn btn-ghost">Archive</Link>
+        <Link href="/shop" className="btn btn-solid">See the hats</Link>
+        <Link href="/archive" className="btn btn-ghost">The archive</Link>
       </div>
 
       {/* an empty clay court, weeds coming through, the right picture for a
