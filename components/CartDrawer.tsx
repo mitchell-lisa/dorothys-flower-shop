@@ -2,14 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
+import { Newsletter } from "./Newsletter";
+import { useDialogFocus } from "./useDialogFocus";
+import { safeShopperMessage, SHOP_CLOSED_MESSAGE } from "@/lib/copy";
 import { money, SHIPPING_FLAT, FREE_SHIPPING_OVER } from "@/lib/products";
 
 export function CartDrawer() {
   const { open, setOpen, detailed, setQty, remove, subtotal, count } = useCart();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [closed, setClosed] = useState(false);
+  const asideRef = useRef<HTMLElement>(null);
+  useDialogFocus(open, asideRef);
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -26,6 +32,7 @@ export function CartDrawer() {
   async function checkout() {
     setBusy(true);
     setErr(null);
+    setClosed(false);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
@@ -33,8 +40,13 @@ export function CartDrawer() {
         body: JSON.stringify({ lines: detailed.map((d) => ({ slug: d.product.slug, qty: d.qty })) }),
       });
       const data = await res.json();
-      if (data.url) { window.location.href = data.url; return; }
-      setErr(data.error ?? "Checkout is not available right now.");
+      if (data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      const message = safeShopperMessage(data.error);
+      setClosed(data.code === "closed" || message === SHOP_CLOSED_MESSAGE);
+      setErr(data.code === "closed" ? SHOP_CLOSED_MESSAGE : message);
     } catch {
       setErr("Could not reach the checkout. Please try again.");
     }
@@ -53,9 +65,12 @@ export function CartDrawer() {
         }`}
       />
       <aside
+        ref={asideRef}
         role="dialog"
         aria-label="Cart"
         aria-hidden={!open}
+        aria-modal={open || undefined}
+        {...(open ? {} : { inert: true })}
         className={`fixed right-0 top-0 z-50 flex h-[100dvh] w-full max-w-[26rem] flex-col bg-paper shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
@@ -84,7 +99,7 @@ export function CartDrawer() {
                     onClick={() => setOpen(false)}
                     className="relative h-20 w-20 shrink-0 bg-bone"
                   >
-                    <Image src={product.images.front} alt="" fill sizes="80px" className="object-cover" />
+                    <Image src={product.images.front} alt={product.name} fill sizes="80px" className="object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
@@ -97,7 +112,7 @@ export function CartDrawer() {
                       </Link>
                       <span className="label tabular-nums">{money(product.price * qty)}</span>
                     </div>
-                    <p className="mt-1 label-sm text-mute">{product.colour}</p>
+                    <p className="mt-1 label text-mute">{product.color}</p>
                     <div className="mt-3 flex items-center gap-3">
                       <div className="flex items-center border border-ink">
                         <button
@@ -118,7 +133,7 @@ export function CartDrawer() {
                       </div>
                       <button
                         onClick={() => remove(product.slug)}
-                        className="label-sm text-mute link-quiet hover:text-ink"
+                        className="label text-mute link-quiet hover:text-ink"
                       >
                         Remove
                       </button>
@@ -144,12 +159,21 @@ export function CartDrawer() {
                   {money(FREE_SHIPPING_OVER - subtotal)} more for free shipping.
                 </p>
               )}
-              {err && <p className="mt-3 text-mute">{err}</p>}
+              {err && (
+                <div className="mt-4">
+                  <p className="text-mute">{err}</p>
+                  {closed && (
+                    <div className="mt-3">
+                      <Newsletter button="Request access" source="access" />
+                    </div>
+                  )}
+                </div>
+              )}
               <button onClick={checkout} disabled={busy} className="btn btn-solid mt-4 w-full">
-                {busy ? "One moment…" : `Checkout · ${money(subtotal + shipping)}`}
+                {busy ? "One moment" : `Checkout · ${money(subtotal + shipping)}`}
               </button>
-              <p className="mt-3 text-center label-sm text-mute">
-                Packed and posted from New Jersey
+              <p className="mt-3 text-center label text-mute">
+                Made to order in New Jersey
               </p>
             </footer>
           </>
