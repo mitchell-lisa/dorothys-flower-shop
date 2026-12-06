@@ -54,12 +54,19 @@ const session: SessionLike = {
   ]),
 };
 
-test("catalog keeps eleven hats and a supplier record on each", () => {
-  assert.equal(PRODUCTS.length, 11);
-  const providers = new Set(PRODUCTS.map((product) => product.fulfillment.provider));
-  assert.deepEqual([...providers].sort(), ["apliiq", "printful"]);
+test("catalog keeps eleven hats and the phase one apparel", () => {
+  const hats = PRODUCTS.filter((product) => product.kind !== "apparel");
+  const apparel = PRODUCTS.filter((product) => product.kind === "apparel");
+  assert.equal(hats.length, 11);
+  assert.equal(apparel.length, 10);
+  for (const product of PRODUCTS) {
+    assert.ok(product.fulfillment.provider);
+    assert.ok(product.fulfillment.variantEnv);
+    assert.ok(product.fulfillment.sku);
+  }
   assert.equal(PRODUCTS.find((product) => product.slug === "water-your-flowers")?.fulfillment.provider, "apliiq");
-  assert.equal(PRODUCTS.filter((product) => product.fulfillment.provider === "printful").length, 10);
+  assert.equal(PRODUCTS.find((product) => product.slug === "shop-chore-coat")?.fulfillment.provider, "apliiq");
+  assert.equal(PRODUCTS.find((product) => product.slug === "delivery-ticket")?.price, 48);
 });
 
 test("metadata round trip maps slugs back to supplier items", () => {

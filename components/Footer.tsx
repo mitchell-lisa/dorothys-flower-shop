@@ -12,7 +12,10 @@ export function Footer() {
             <h2 className="label text-mute">Shop</h2>
             <ul className="mt-3 space-y-1.5">
               <li>
-                <Link href="/shop" className="link-quiet">Hats</Link>
+                <Link href="/shop?kind=hats" className="link-quiet">Hats</Link>
+              </li>
+              <li>
+                <Link href="/shop?kind=clothing" className="link-quiet">Clothing</Link>
               </li>
               <li>
                 <Link href="/lookbook" className="link-quiet">Volume One</Link>

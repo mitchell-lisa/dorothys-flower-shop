@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { useDialogFocus } from "./useDialogFocus";
 
-const SHOP = [{ href: "/shop", label: "Hats" }];
+const SHOP = [
+  { href: "/shop?kind=hats", label: "Hats" },
+  { href: "/shop?kind=clothing", label: "Clothing" },
+];
 
 const EXPLORE = [
   { href: "/about", label: "The story" },

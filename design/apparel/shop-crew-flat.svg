@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+  <rect width="1000" height="1250" fill="#F4F4F2"/>
+<path fill="#F3EDE4" d="M400 280 L250 360 L170 700 L280 740 L320 470 L340 470 L340 1020 Q340 1080 410 1080 H590 Q660 1080 660 1020 L660 470 L680 470 L720 740 L830 700 L750 360 L600 280 Q500 360 400 280Z"/>
+    <ellipse cx="500" cy="330" rx="58" ry="30" fill="#F4F4F2"/>
+    <rect x="340" y="1000" width="320" height="36" fill="#F3EDE4" opacity="0.85"/>
+<g transform="translate(280 520) scale(0.42)"><g>
+  <text x="400" y="480" text-anchor="middle" fill="#8A8174" font-family="Georgia, Times New Roman, serif" font-size="54" letter-spacing="0.04em">Dorothy's</text>
+  <g transform="translate(360 510) scale(0.8)" fill="#8A8174" stroke="#8A8174">
+      <path d="M18 4 C20 28 22 48 18 78" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="10" cy="28" rx="7" ry="4.2" transform="rotate(-40 10 28)"/>
+      <ellipse cx="26" cy="40" rx="7" ry="4.2" transform="rotate(36 26 40)"/>
+      <ellipse cx="9" cy="52" rx="6.5" ry="4" transform="rotate(-35 9 52)"/>
+      <path d="M14 16c-2 4-1 8 2 9 2-4 1-8-2-9z"/>
+      <path d="M18 22c2 4 1 8-2 9-1-4 0-8 2-9z"/>
+      <path d="M15 34c-2 3-1 7 2 8 2-3 1-7-2-8z"/>
+    </g>
+</g></g>
+</svg>

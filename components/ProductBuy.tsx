@@ -57,9 +57,6 @@ export function ProductBuy({ product }: { product: Product }) {
         </button>
       </div>
 
-      <p className="mt-3 text-mute">Made to order. Ships in about a week.</p>
-      <p className="mt-1 label text-mute">One size, adjustable · Free shipping over $100</p>
-
       <div
         className={
           stuck

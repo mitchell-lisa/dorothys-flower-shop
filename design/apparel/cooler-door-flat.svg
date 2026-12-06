@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+  <rect width="1000" height="1250" fill="#F4F4F2"/>
+<path fill="#3C2F2A" d="M390 300 Q500 180 610 300 L760 380 L820 760 L700 800 L650 500 L640 500 L640 1040 Q640 1100 560 1100 H440 Q360 1100 360 1040 L360 500 L350 500 L300 800 L180 760 L240 380 Z"/>
+    <path d="M420 300 Q500 210 580 300 Q500 250 420 300" fill="#F4F4F2"/>
+    <rect x="410" y="760" width="180" height="120" rx="8" fill="#3C2F2A" stroke="#3C2F2A" opacity="0.9"/>
+    <path d="M430 790 H570 M430 820 H570" stroke="#F4F4F2" stroke-width="3" opacity="0.35"/>
+<g transform="translate(360 480) scale(0.32)"><g>
+  <g transform="translate(250 280) scale(2.4)" fill="#F4F1EA" stroke="#F4F1EA">
+      <path d="M18 4 C20 28 22 48 18 78" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="10" cy="28" rx="7" ry="4.2" transform="rotate(-40 10 28)"/>
+      <ellipse cx="26" cy="40" rx="7" ry="4.2" transform="rotate(36 26 40)"/>
+      <ellipse cx="9" cy="52" rx="6.5" ry="4" transform="rotate(-35 9 52)"/>
+      <path d="M14 16c-2 4-1 8 2 9 2-4 1-8-2-9z"/>
+      <path d="M18 22c2 4 1 8-2 9-1-4 0-8 2-9z"/>
+      <path d="M15 34c-2 3-1 7 2 8 2-3 1-7-2-8z"/>
+    </g>
+  <text x="400" y="720" text-anchor="middle" fill="#F4F1EA" font-family="Georgia, Times New Roman, serif" font-size="28" letter-spacing="0.18em">FRESH CUT DAILY</text>
+  <text x="400" y="780" text-anchor="middle" fill="#F4F1EA" font-family="Georgia, Times New Roman, serif" font-size="26" letter-spacing="0.12em">881-6905</text>
+</g></g>
+</svg>

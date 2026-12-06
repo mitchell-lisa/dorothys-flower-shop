@@ -1,3 +1,5 @@
+import { APPAREL } from "./apparel";
+
 /**
  * The shop.
  *
@@ -37,6 +39,8 @@ export type Product = {
   slug: string;
   name: string;
   no: string;
+  /** Hats are the default. Apparel is the on-demand clothing and objects. */
+  kind?: "hat" | "apparel";
   price: number;
   blank: string | null;
   color: string;
@@ -57,7 +61,7 @@ const shot = (slug: string) => ({
   angle: `/product/${slug}-angle.webp`,
 });
 
-export const PRODUCTS: Product[] = [
+const HATS: Product[] = [
   {
     slug: "the-marine",
     name: "The Marine",
@@ -379,7 +383,14 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export const PRODUCTS: Product[] = [
+  ...HATS.map((product) => ({ ...product, kind: "hat" as const })),
+  ...APPAREL,
+];
+
 export const bySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+
+export const productKind = (product: Product) => (product.kind === "apparel" ? "apparel" : "hat");
 
 export const money = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0 });
