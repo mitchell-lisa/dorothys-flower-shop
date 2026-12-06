@@ -1,14 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState, type TouchEvent } from "react";
-import {
-  categorySlug,
-  eventSlug,
-  fullUrl,
-  thumbUrl,
-  type Slide,
-} from "@/lib/slide-media";
+import { fullUrl, thumbUrl, type Frame } from "@/lib/slide-media";
 
 export function Lightbox({
   slides,
@@ -16,7 +9,7 @@ export function Lightbox({
   onIndex,
   onClose,
 }: {
-  slides: Slide[];
+  slides: Frame[];
   index: number;
   onIndex: (index: number) => void;
   onClose: () => void;
@@ -44,7 +37,11 @@ export function Lightbox({
       announced.current = true;
       return;
     }
-    setLive(`Slide ${index + 1} of ${slides.length}. ${slide.caption}`);
+    setLive(
+      slide.date
+        ? `${slide.date}. ${index + 1} of ${slides.length}.`
+        : `${index + 1} of ${slides.length}.`,
+    );
   }, [slide, index, slides.length]);
 
   useEffect(() => {
@@ -144,7 +141,8 @@ export function Lightbox({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={captionId}
+      aria-labelledby={slide.date ? captionId : undefined}
+      aria-label={slide.date ? undefined : "Slide"}
       aria-describedby={helpId}
       tabIndex={-1}
       className="fixed inset-0 z-[60] flex flex-col bg-film text-plaster outline-none"
@@ -187,7 +185,7 @@ export function Lightbox({
           />
           <img
             src={fullUrl(slide.file)}
-            alt={slide.caption}
+            alt={slide.date ?? "Slide"}
             width={slide.w}
             height={slide.h}
             draggable={false}
@@ -200,23 +198,12 @@ export function Lightbox({
       </div>
 
       <div className="gutter pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
-        <p
-          id={captionId}
-          className="mx-auto max-w-text text-center font-serif text-[1.05rem] font-normal leading-snug"
-        >
-          {slide.caption}
-        </p>
-        <p className="mt-3 text-center label-sm text-plaster/60">{slide.dateLabel}</p>
-        <p className="mt-1 text-center">
-          <Link
-            href={`/archive/${categorySlug(slide.category)}/${eventSlug(slide.event)}`}
-            className="link-quiet font-serif text-[0.98rem]"
-            onClick={onClose}
-          >
-            {slide.event}
-          </Link>
-        </p>
-        <div className="mx-auto mt-4 flex max-w-text items-center justify-between">
+        {slide.date ? (
+          <p id={captionId} className="text-center font-serif text-[1.15rem] leading-none">
+            {slide.date}
+          </p>
+        ) : null}
+        <div className={`mx-auto flex max-w-text items-center justify-between ${slide.date ? "mt-4" : ""}`}>
           <button
             type="button"
             disabled={atStart}
