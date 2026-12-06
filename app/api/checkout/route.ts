@@ -21,7 +21,7 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
 
-  let lines: { slug: string; qty: number }[] = [];
+  let lines: { slug: string; qty: number; color?: string }[] = [];
   try {
     const body = await req.json();
     lines = Array.isArray(body?.lines) ? body.lines : [];
@@ -29,12 +29,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: CHECKOUT_BAD_REQUEST_MESSAGE, code: "bad_request" }, { status: 400 });
   }
 
-  const items = lines
-    .map((line) => ({
-      product: bySlug(String(line.slug)),
+  const items = lines.flatMap((line) => {
+    const product = bySlug(String(line.slug));
+    if (!product || product.purchasable === false) return [];
+    return [{
+      product,
       qty: Math.max(1, Math.min(10, Number(line.qty) || 1)),
-    }))
-    .filter((line): line is { product: NonNullable<ReturnType<typeof bySlug>>; qty: number } => Boolean(line.product));
+      color: typeof line.color === "string" ? line.color : undefined,
+    }];
+  });
 
   if (!items.length) {
     return NextResponse.json({ error: CHECKOUT_EMPTY_MESSAGE, code: "empty" }, { status: 400 });
@@ -47,7 +50,7 @@ export async function POST(req: Request) {
   const origin = checkoutOrigin(req.url);
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const shipping = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
-  const meta = metadataForLines(items.map((item) => ({ slug: item.product.slug, qty: item.qty })));
+  const meta = metadataForLines(items.map((item) => ({ slug: item.product.slug, qty: item.qty, color: item.color })));
 
   const form = new URLSearchParams();
   form.set("mode", "payment");
@@ -78,7 +81,10 @@ export async function POST(req: Request) {
     form.set(`line_items[${index}][price_data][product_data][metadata][slug]`, item.product.slug);
     form.set(`line_items[${index}][price_data][product_data][metadata][fulfillment_provider]`, fulfillment.provider);
     form.set(`line_items[${index}][price_data][product_data][metadata][blank_model]`, fulfillment.blankModel);
-    form.set(`line_items[${index}][price_data][product_data][metadata][colorway]`, fulfillment.colorway);
+    form.set(`line_items[${index}][price_data][product_data][metadata][colorway]`, item.color ?? fulfillment.colorway);
+    if (fulfillment.printfulProductId) {
+      form.set(`line_items[${index}][price_data][product_data][metadata][printful_product_id]`, fulfillment.printfulProductId);
+    }
   });
 
   form.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");

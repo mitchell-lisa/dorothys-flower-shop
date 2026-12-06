@@ -58,9 +58,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 label text-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Dorothy&rsquo;s Flower Shop</p>
-          <p>Glassboro, New Jersey</p>
+        <div className="mt-12 border-t border-line pt-6 text-mute">
+          <div className="flex flex-col gap-2 label sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; {new Date().getFullYear()} Dorothy&rsquo;s Flower Shop</p>
+            <p>Glassboro, New Jersey</p>
+          </div>
+          <p className="mt-4 max-w-text">
+            Archive photographs: Library of Congress, Prints and Photographs Division; Boston Public Library, Tichnor Brothers Collection (CC BY 2.0).
+          </p>
         </div>
       </div>
     </footer>

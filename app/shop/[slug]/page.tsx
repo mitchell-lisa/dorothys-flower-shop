@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PRODUCTS, bySlug, money, productKind } from "@/lib/products";
+import { ApparelStage } from "@/components/ApparelStage";
 import { Gallery } from "@/components/Gallery";
 import { ProductBuy } from "@/components/ProductBuy";
 import { ProductCard } from "@/components/ProductCard";
@@ -37,18 +38,21 @@ export default async function ProductPage({ params }: Params) {
       <JsonLd data={productJsonLd(p)} />
       <JsonLd data={breadcrumbJsonLd(p)} />
 
-      <div className="gutter grid grid-cols-1 gap-3 pt-3 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
-        <Gallery product={p} />
-
-        <div className="lg:sticky lg:top-[68px] lg:h-fit lg:self-start lg:pt-6">
-          <div className="flex items-baseline justify-between gap-4">
-            <h1>{p.name}</h1>
-            <p className="tabular-nums text-mute">{money(p.price)}</p>
+      {p.colorways?.length ? (
+        <ApparelStage product={p} />
+      ) : (
+        <div className="gutter grid grid-cols-1 gap-3 pt-3 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
+          <Gallery product={p} />
+          <div className="lg:sticky lg:top-[68px] lg:h-fit lg:self-start lg:pt-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <h1>{p.name}</h1>
+              <p className="tabular-nums text-mute">{money(p.price)}</p>
+            </div>
+            <p className="mt-4 max-w-text text-mute">{p.short}</p>
+            <ProductBuy product={p} />
           </div>
-          <p className="mt-4 max-w-text text-mute">{p.short}</p>
-          <ProductBuy product={p} />
         </div>
-      </div>
+      )}
 
       <section className="gutter pt-16 sm:pt-24">
         <ul className="grid grid-cols-2 gap-x-3 gap-y-10 pb-28 lg:grid-cols-4">

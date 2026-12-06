@@ -19,22 +19,40 @@ export function ProductCard({
   return (
     <article className="group">
       <Link href={`/shop/${product.slug}`} className="block">
-        <div className="well aspect-[4/5] !bg-paper">
+        <div
+          className="well aspect-[4/5] !bg-paper"
+          style={product.ground ? { background: product.ground } : undefined}
+        >
+          {product.ground ? (
+            <div className="absolute inset-6">
+              <Image
+                src={product.images.front}
+                alt={product.name}
+                fill
+                sizes={sizes}
+                priority={priority}
+                className="object-contain"
+              />
+            </div>
+          ) : (
           <Image
             src={product.images.front}
-            alt={`${product.name}, ${product.color}`}
+            alt={product.name}
             fill
             sizes={sizes}
             priority={priority}
             className="object-cover transition-opacity duration-500 group-hover:opacity-0"
           />
+          )}
+          {!product.ground && product.images.angle !== product.images.front && (
           <Image
             src={product.images.angle}
-            alt={`${product.name}, three-quarter view`}
+            alt=""
             fill
             sizes={sizes}
             className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
+          )}
           {!product.inStock && (
             <span className="absolute left-3 top-3 bg-paper px-2 py-1 label-sm text-mute">
               Sold out

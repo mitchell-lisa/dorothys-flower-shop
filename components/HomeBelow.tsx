@@ -27,15 +27,15 @@ export function HomeBelow() {
 
       <Link href="/lookbook" aria-label="Volume One" className="relative block aspect-[3/2] w-full bg-bone">
         <Image
-          src="/shore/michaels-storefront.webp"
-          alt="A flower shop lit at night, 1951"
+          src="/volume/01-in-the-surf-wildwood-villas-villas-n-j.jpg"
+          alt="People in the surf"
           fill
           sizes="100vw"
           className="object-cover"
         />
       </Link>
 
-      <div className="gutter grid grid-cols-1 gap-3 py-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2">
         <Link href="/about" className="relative block aspect-[4/5] bg-bone">
           <Image
             src="/archive/family-photo.webp"
@@ -47,14 +47,24 @@ export function HomeBelow() {
         </Link>
         <Link href="/lookbook" aria-label="Volume One" className="relative block aspect-[4/5] bg-bone">
           <Image
-            src="/shore/cape-may-morning.webp"
-            alt="Cape May in the morning, 1978"
+            src="/volume/10-crowds-on-the-beach-wildwood-by-the-sea-n-j.jpg"
+            alt="A crowded beach"
             fill
             sizes="(min-width:640px) 50vw, 100vw"
             className="object-cover"
           />
         </Link>
       </div>
+
+      <Link href="/lookbook" aria-label="Volume One" className="relative block aspect-[3/2] w-full bg-bone">
+        <Image
+          src="/volume/12-dock-street-philadelphia-pa.jpg"
+          alt="A produce market along a city street"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </Link>
 
       <Link href="/archive" className="relative block bg-bone">
         <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl">
@@ -70,8 +80,8 @@ export function HomeBelow() {
 
       <Link href="/lookbook" aria-label="Volume One" className="relative block aspect-[3/2] w-full bg-bone">
         <Image
-          src="/shore/wildwood-motels.webp"
-          alt="Boardwalk motels in Wildwood, 1978"
+          src="/volume/02-easter-parade-on-the-boardwalk-atlantic-city-n-j.jpg"
+          alt="A crowded boardwalk"
           fill
           sizes="100vw"
           className="object-cover"

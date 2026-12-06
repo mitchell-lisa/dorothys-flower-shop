@@ -58,15 +58,19 @@ test("catalog keeps eleven hats and the phase one apparel", () => {
   const hats = PRODUCTS.filter((product) => product.kind !== "apparel");
   const apparel = PRODUCTS.filter((product) => product.kind === "apparel");
   assert.equal(hats.length, 11);
-  assert.equal(apparel.length, 10);
+  assert.equal(apparel.length, 9);
   for (const product of PRODUCTS) {
     assert.ok(product.fulfillment.provider);
     assert.ok(product.fulfillment.variantEnv);
     assert.ok(product.fulfillment.sku);
   }
+  const ticket = PRODUCTS.find((product) => product.slug === "delivery-ticket-tee");
+  assert.equal(ticket?.price, 52);
+  assert.equal(ticket?.fulfillment.printfulProductId, "586");
+  assert.equal(PRODUCTS.find((product) => product.slug === "shop-chore-coat")?.purchasable, false);
+  assert.equal(PRODUCTS.find((product) => product.slug === "shop-rugby")?.purchasable, false);
+  assert.equal(PRODUCTS.find((product) => product.slug === "carnation-bandana")?.purchasable, false);
   assert.equal(PRODUCTS.find((product) => product.slug === "water-your-flowers")?.fulfillment.provider, "apliiq");
-  assert.equal(PRODUCTS.find((product) => product.slug === "shop-chore-coat")?.fulfillment.provider, "apliiq");
-  assert.equal(PRODUCTS.find((product) => product.slug === "delivery-ticket")?.price, 48);
 });
 
 test("metadata round trip maps slugs back to supplier items", () => {

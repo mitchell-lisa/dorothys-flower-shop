@@ -5,19 +5,22 @@ import {
 } from "react";
 import { PRODUCTS, type Product } from "@/lib/products";
 
-export type Line = { slug: string; qty: number };
+export type Line = { slug: string; qty: number; color?: string };
 type Ctx = {
   lines: Line[];
   count: number;
   subtotal: number;
-  add: (slug: string, qty?: number) => void;
-  setQty: (slug: string, qty: number) => void;
-  remove: (slug: string) => void;
+  add: (slug: string, qty?: number, color?: string) => void;
+  setQty: (slug: string, qty: number, color?: string) => void;
+  remove: (slug: string, color?: string) => void;
   clear: () => void;
   open: boolean;
   setOpen: (v: boolean) => void;
-  detailed: { product: Product; qty: number }[];
+  detailed: { product: Product; qty: number; color?: string }[];
 };
+
+const sameLine = (line: Line, slug: string, color?: string) =>
+  line.slug === slug && (line.color ?? "") === (color ?? "");
 
 const CartCtx = createContext<Ctx | null>(null);
 const KEY = "dfs.cart.v1";
@@ -46,24 +49,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lines, ready]);
 
-  const add = useCallback((slug: string, qty = 1) => {
+  const add = useCallback((slug: string, qty = 1, color?: string) => {
     setLines((ls) => {
-      const hit = ls.find((l) => l.slug === slug);
-      if (hit) return ls.map((l) => (l.slug === slug ? { ...l, qty: Math.min(10, l.qty + qty) } : l));
-      return [...ls, { slug, qty }];
+      const hit = ls.find((l) => sameLine(l, slug, color));
+      if (hit) return ls.map((l) => (sameLine(l, slug, color) ? { ...l, qty: Math.min(10, l.qty + qty) } : l));
+      return [...ls, { slug, qty, color }];
     });
     setOpen(true);
   }, []);
 
-  const setQty = useCallback((slug: string, qty: number) => {
+  const setQty = useCallback((slug: string, qty: number, color?: string) => {
     setLines((ls) =>
-      qty <= 0 ? ls.filter((l) => l.slug !== slug)
-               : ls.map((l) => (l.slug === slug ? { ...l, qty: Math.min(10, qty) } : l)),
+      qty <= 0 ? ls.filter((l) => !sameLine(l, slug, color))
+               : ls.map((l) => (sameLine(l, slug, color) ? { ...l, qty: Math.min(10, qty) } : l)),
     );
   }, []);
 
-  const remove = useCallback((slug: string) => {
-    setLines((ls) => ls.filter((l) => l.slug !== slug));
+  const remove = useCallback((slug: string, color?: string) => {
+    setLines((ls) => ls.filter((l) => !sameLine(l, slug, color)));
   }, []);
 
   const clear = useCallback(() => setLines([]), []);
@@ -73,9 +76,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       lines
         .map((l) => {
           const product = PRODUCTS.find((p) => p.slug === l.slug);
-          return product ? { product, qty: l.qty } : null;
+          return product && product.purchasable !== false ? { product, qty: l.qty, color: l.color } : null;
         })
-        .filter(Boolean) as { product: Product; qty: number }[],
+        .filter(Boolean) as { product: Product; qty: number; color?: string }[],
     [lines],
   );
 

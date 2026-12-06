@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { money, type Product } from "@/lib/products";
 import { useCart } from "./CartProvider";
 
-export function ProductBuy({ product }: { product: Product }) {
+export function ProductBuy({ product, color }: { product: Product; color?: string }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [stuck, setStuck] = useState(false);
@@ -20,8 +20,10 @@ export function ProductBuy({ product }: { product: Product }) {
     return () => observer.disconnect();
   }, []);
 
+  const forSale = product.purchasable !== false && product.inStock;
+
   function addToCart() {
-    if (product.inStock) add(product.slug, qty);
+    if (forSale) add(product.slug, qty, color);
   }
 
   return (
@@ -50,10 +52,10 @@ export function ProductBuy({ product }: { product: Product }) {
         <button
           ref={buttonRef}
           onClick={addToCart}
-          disabled={!product.inStock}
+          disabled={!forSale}
           className="btn btn-solid flex-1"
         >
-          {product.inStock ? "Add to cart" : "Sold out"}
+          {product.purchasable === false ? "Not yet" : product.inStock ? "Add to cart" : "Sold out"}
         </button>
       </div>
 
@@ -69,8 +71,8 @@ export function ProductBuy({ product }: { product: Product }) {
             <p className="label truncate">{product.name}</p>
             <p className="label tabular-nums text-mute">{money(product.price)}</p>
           </div>
-          <button onClick={addToCart} disabled={!product.inStock} className="btn btn-solid shrink-0">
-            {product.inStock ? "Add to cart" : "Sold out"}
+          <button onClick={addToCart} disabled={!forSale} className="btn btn-solid shrink-0">
+            {product.purchasable === false ? "Not yet" : product.inStock ? "Add to cart" : "Sold out"}
           </button>
         </div>
       </div>

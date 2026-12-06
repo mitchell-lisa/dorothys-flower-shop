@@ -123,10 +123,10 @@ export function resetIdempotencyForTests() {
   memoryDone.clear();
 }
 
-export function metadataForLines(lines: { slug: string; qty: number }[]): Record<string, string> {
+export function metadataForLines(lines: { slug: string; qty: number; color?: string }[]): Record<string, string> {
   const meta: Record<string, string> = { item_count: String(lines.length), source: "dorothys-flower-shop" };
   lines.forEach((line, i) => {
-    meta[`item_${i}`] = `${line.slug}:${line.qty}`;
+    meta[`item_${i}`] = line.color ? `${line.slug}:${line.qty}:${line.color}` : `${line.slug}:${line.qty}`;
   });
   return meta;
 }
@@ -154,10 +154,12 @@ export function itemsFromMetadata(meta: Record<string, string> | null | undefine
   for (let i = 0; i < count; i++) {
     const raw = meta?.[`item_${i}`];
     if (!raw) continue;
-    const [slug, qtyRaw] = raw.split(":");
+    const [slug, qtyRaw, ...colorParts] = raw.split(":");
     const product = bySlug(slug);
-    if (!product) continue;
+    if (!product || product.purchasable === false) continue;
     const qty = Math.max(1, Math.min(10, Number(qtyRaw) || 1));
+    const colorName = colorParts.join(":");
+    const colorway = product.colorways?.find((way) => way.name === colorName) ?? product.colorways?.[0];
     items.push({
       slug: product.slug,
       name: product.name,
@@ -165,9 +167,9 @@ export function itemsFromMetadata(meta: Record<string, string> | null | undefine
       qty,
       provider: product.fulfillment.provider,
       blankModel: product.fulfillment.blankModel,
-      colorway: product.fulfillment.colorway,
+      colorway: colorway?.name ?? product.fulfillment.colorway,
       unitPrice: product.price,
-      variantId: readVariant(env, product.fulfillment.variantEnv),
+      variantId: readVariant(env, colorway?.variantEnv ?? product.fulfillment.variantEnv),
     });
   }
   return items;

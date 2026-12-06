@@ -37,7 +37,7 @@ export function CartDrawer() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lines: detailed.map((d) => ({ slug: d.product.slug, qty: d.qty })) }),
+        body: JSON.stringify({ lines: detailed.map((d) => ({ slug: d.product.slug, qty: d.qty, color: d.color })) }),
       });
       const data = await res.json();
       if (data.url) {
@@ -92,14 +92,14 @@ export function CartDrawer() {
         ) : (
           <>
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-6">
-              {detailed.map(({ product, qty }) => (
-                <li key={product.slug} className="flex gap-4 py-5">
+              {detailed.map(({ product, qty, color }) => (
+                <li key={`${product.slug}-${color ?? ""}`} className="flex gap-4 py-5">
                   <Link
                     href={`/shop/${product.slug}`}
                     onClick={() => setOpen(false)}
                     className="relative h-20 w-20 shrink-0 bg-bone"
                   >
-                    <Image src={product.images.front} alt={product.name} fill sizes="80px" className="object-cover" />
+                    <Image src={product.colorways?.find((way) => way.name === color)?.image ?? product.images.front} alt={product.name} fill sizes="80px" className="object-contain" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
@@ -112,11 +112,11 @@ export function CartDrawer() {
                       </Link>
                       <span className="label tabular-nums">{money(product.price * qty)}</span>
                     </div>
-                    <p className="mt-1 label text-mute">{product.color}</p>
+                    <p className="mt-1 text-mute">{color ?? product.color}</p>
                     <div className="mt-3 flex items-center gap-3">
                       <div className="flex items-center border border-ink">
                         <button
-                          onClick={() => setQty(product.slug, qty - 1)}
+                          onClick={() => setQty(product.slug, qty - 1, color)}
                           className="px-2.5 py-1 label text-mute hover:text-ink"
                           aria-label={`Fewer ${product.name}`}
                         >
@@ -124,7 +124,7 @@ export function CartDrawer() {
                         </button>
                         <span className="w-7 text-center label tabular-nums">{qty}</span>
                         <button
-                          onClick={() => setQty(product.slug, qty + 1)}
+                          onClick={() => setQty(product.slug, qty + 1, color)}
                           className="px-2.5 py-1 label text-mute hover:text-ink"
                           aria-label={`More ${product.name}`}
                         >
@@ -132,7 +132,7 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <button
-                        onClick={() => remove(product.slug)}
+                        onClick={() => remove(product.slug, color)}
                         className="label text-mute link-quiet hover:text-ink"
                       >
                         Remove

@@ -33,6 +33,18 @@ export type Fulfillment = {
   sku: string;
   /** Env var that holds the supplier sync variant id or Apliiq design SKU. */
   variantEnv: string;
+  /** Printful catalog product id, when the piece is on demand. */
+  printfulProductId?: string;
+};
+
+export type Colorway = {
+  name: string;
+  /** Official blank photo. Omitted when the photo cannot be published. */
+  image?: string;
+  /** Ground behind the artwork when there is no blank photo. */
+  ground?: string;
+  variantEnv: string;
+  art?: string[];
 };
 
 export type Product = {
@@ -53,6 +65,14 @@ export type Product = {
   details: string[];
   images: { front: string; angle: string };
   inStock: boolean;
+  /** Small-batch pieces stay on the site but cannot be checked out. */
+  purchasable?: boolean;
+  specs?: string;
+  /** Production art plates, shown on cream. Not printed onto a photo. */
+  art?: string[];
+  /** Card and plate ground for pieces that have no publishable blank photo. */
+  ground?: string;
+  colorways?: Colorway[];
   fulfillment: Fulfillment;
 };
 
