@@ -49,6 +49,14 @@ export default function AboutPage() {
               grandmother (we called her Mom&nbsp;Mom) arranged roses, gladiolus
               and carnations into something worth taking home.
             </p>
+            <Image
+              src="/archive/photo-1.webp"
+              alt="A handwritten family record"
+              width={736}
+              height={981}
+              sizes="11rem"
+              className="my-8 h-auto w-[min(11rem,58%)]"
+            />
             <p>
               It started as a feed store, the kind of place where neighbors came in for the
               small things and stayed for the long ones. Over time the feed gave way to
@@ -62,10 +70,26 @@ export default function AboutPage() {
               remembered names. She wrapped paper around stems with hands that had done it ten
               thousand times.
             </p>
+            <Image
+              src="/archive/sign.webp"
+              alt="The shop sign"
+              width={1800}
+              height={1800}
+              sizes="9rem"
+              className="my-8 h-auto w-[min(9rem,46%)]"
+            />
             <p>
               The shop was a business, but it was also a room in the family house. When you
               walked in, you were known.
             </p>
+            <Image
+              src="/archive/family-photo.webp"
+              alt="A family photograph"
+              width={599}
+              height={604}
+              sizes="16rem"
+              className="my-8 h-auto w-[min(16rem,78%)]"
+            />
             <p>
               We&rsquo;re telling the story now because stories like this one disappear if you
               don&rsquo;t.
@@ -88,6 +112,14 @@ export default function AboutPage() {
             <Link href="/shop" className="btn btn-solid">Shop the hats</Link>
             <Link href="/archive" className="btn btn-ghost">The archive</Link>
           </div>
+          <Image
+            src="/archive/newspaper-ad.webp"
+            alt="The shop card"
+            width={720}
+            height={720}
+            sizes="13rem"
+            className="mt-16 h-auto w-[min(13rem,62%)]"
+          />
         </div>
       </section>
     </div>

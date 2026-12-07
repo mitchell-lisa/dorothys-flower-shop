@@ -17,13 +17,6 @@ type RawSlide = {
 
 const slides = (manifest as { slides: RawSlide[] }).slides;
 
-const HOUSE: ArchiveTile[] = [
-  { id: "sign", thumb: "/archive/sign.webp", full: "/archive/sign.webp" },
-  { id: "card", thumb: "/archive/newspaper-ad.webp", full: "/archive/newspaper-ad.webp" },
-  { id: "crossing", thumb: "/archive/photo-1.webp", full: "/archive/photo-1.webp" },
-  { id: "family", thumb: "/archive/family-photo.webp", full: "/archive/family-photo.webp" },
-];
-
 function tileOf(slide: RawSlide): ArchiveTile {
   return {
     id: slide.id,
@@ -32,7 +25,7 @@ function tileOf(slide: RawSlide): ArchiveTile {
   };
 }
 
-/** Shop objects first, then the featured order from the slide archive, then the rest. */
+/** Featured order from the slide archive, then the rest. The shop documents live on the story page. */
 export function archiveTiles(): ArchiveTile[] {
   const byId = new Map(slides.map((slide) => [slide.id, slide]));
   const featured: RawSlide[] = [];
@@ -48,5 +41,5 @@ export function archiveTiles(): ArchiveTile[] {
     if (slide.date) dated.push(slide);
     else open.push(slide);
   }
-  return [...HOUSE, ...[...featured, ...dated, ...open].map(tileOf)];
+  return [...featured, ...dated, ...open].map(tileOf);
 }
