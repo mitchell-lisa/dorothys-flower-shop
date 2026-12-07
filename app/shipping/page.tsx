@@ -15,6 +15,7 @@ const BLOCKS: [string, string[]][] = [
   ["Shipping", [
     "Flat $6 anywhere in the United States. Free on orders over $100.",
     "Hats are made to order. Embroidery takes a few working days, then the parcel ships. You will get a tracking note when yours goes out.",
+    "The Family Archive Collection is made to order as well. Clothing returns are unworn pieces, within thirty days.",
     "Packed and posted from Glassboro, New Jersey. Canada is $6 flat as well, and takes longer.",
   ]],
   ["Returns", [

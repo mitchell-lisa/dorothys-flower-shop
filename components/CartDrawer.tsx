@@ -37,7 +37,9 @@ export function CartDrawer() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lines: detailed.map((d) => ({ slug: d.product.slug, qty: d.qty, color: d.color })) }),
+        body: JSON.stringify({
+          lines: detailed.map((d) => ({ slug: d.product.slug, qty: d.qty, color: d.color, size: d.size })),
+        }),
       });
       const data = await res.json().catch(() => null);
       if (data && typeof data.url === "string" && data.url) {
@@ -87,14 +89,14 @@ export function CartDrawer() {
           <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
             <p className="label text-mute">Nothing in here yet</p>
             <Link href="/shop" onClick={() => setOpen(false)} className="btn btn-ghost">
-              See the hats
+              See the shop
             </Link>
           </div>
         ) : (
           <>
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-6">
-              {detailed.map(({ product, qty, color }) => (
-                <li key={`${product.slug}-${color ?? ""}`} className="flex gap-4 py-5">
+              {detailed.map(({ product, qty, color, size }) => (
+                <li key={`${product.slug}-${color ?? ""}-${size ?? ""}`} className="flex gap-4 py-5">
                   <Link
                     href={`/shop/${product.slug}`}
                     onClick={() => setOpen(false)}
@@ -113,11 +115,11 @@ export function CartDrawer() {
                       </Link>
                       <span className="label tabular-nums">{money(product.price * qty)}</span>
                     </div>
-                    <p className="mt-1 text-mute">{color ?? product.color}</p>
+                    <p className="mt-1 text-mute">{[size, color ?? product.color].filter(Boolean).join(", ")}</p>
                     <div className="mt-3 flex items-center gap-3">
                       <div className="flex items-center border border-ink">
                         <button
-                          onClick={() => setQty(product.slug, qty - 1, color)}
+                          onClick={() => setQty(product.slug, qty - 1, color, size)}
                           className="px-2.5 py-1 label text-mute hover:text-ink"
                           aria-label={`Fewer ${product.name}`}
                         >
@@ -125,7 +127,7 @@ export function CartDrawer() {
                         </button>
                         <span className="w-7 text-center label tabular-nums">{qty}</span>
                         <button
-                          onClick={() => setQty(product.slug, qty + 1, color)}
+                          onClick={() => setQty(product.slug, qty + 1, color, size)}
                           className="px-2.5 py-1 label text-mute hover:text-ink"
                           aria-label={`More ${product.name}`}
                         >
@@ -133,7 +135,7 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <button
-                        onClick={() => remove(product.slug, color)}
+                        onClick={() => remove(product.slug, color, size)}
                         className="label text-mute link-quiet hover:text-ink"
                       >
                         Remove
@@ -174,7 +176,7 @@ export function CartDrawer() {
                 {busy ? "One moment" : `Checkout · ${money(subtotal + shipping)}`}
               </button>
               <p className="mt-3 text-center label text-mute">
-                Made to order in New Jersey
+                Made to order
               </p>
             </footer>
           </>

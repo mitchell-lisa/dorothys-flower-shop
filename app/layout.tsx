@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { sans } from "./fonts/sans";
 import { serif } from "./fonts/serif";
@@ -28,10 +29,14 @@ export const metadata: Metadata = {
     images: [{ url: "/archive/sign.webp" }],
   },
   twitter: { card: "summary_large_image", images: ["/archive/sign.webp"] },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
@@ -48,7 +53,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <Header />
+          <Suspense>
+            <Header />
+          </Suspense>
           <main id="main">{children}</main>
           <Footer />
           <CartDrawer />

@@ -123,10 +123,11 @@ export function resetIdempotencyForTests() {
   memoryDone.clear();
 }
 
-export function metadataForLines(lines: { slug: string; qty: number; color?: string }[]): Record<string, string> {
+export function metadataForLines(lines: { slug: string; qty: number; color?: string; size?: string }[]): Record<string, string> {
   const meta: Record<string, string> = { item_count: String(lines.length), source: "dorothys-flower-shop" };
   lines.forEach((line, i) => {
     meta[`item_${i}`] = line.color ? `${line.slug}:${line.qty}:${line.color}` : `${line.slug}:${line.qty}`;
+    if (line.size) meta[`item_${i}_size`] = line.size;
   });
   return meta;
 }

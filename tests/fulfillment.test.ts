@@ -55,10 +55,28 @@ const session: SessionLike = {
   ]),
 };
 
-test("catalog lists eleven hats and keeps apparel data off the shop", () => {
-  assert.equal(PRODUCTS.length, 11);
-  assert.equal(PRODUCTS.some((product) => product.kind === "apparel"), false);
+test("catalog lists eleven hats, the family archive collection, and keeps the old apparel data off the shop", () => {
+  const hats = PRODUCTS.filter((product) => product.kind !== "apparel");
+  const collection = PRODUCTS.filter((product) => product.kind === "apparel");
+  assert.equal(hats.length, 11);
+  assert.equal(collection.length, 20);
   assert.equal(APPAREL.length, 9);
+  for (const product of collection) {
+    assert.equal(product.fulfillment.provider, "manual");
+    assert.equal(product.fulfillment.printfulProductId, undefined);
+    assert.equal(product.sizes && product.sizes.length > 0, true);
+    assert.equal(product.views && product.views.length >= 4, true);
+    const copy = [product.short, product.story, product.fit, ...product.details].join(" ");
+    assert.equal(copy.includes("\u2014") || copy.includes("\u2013"), false);
+  }
+  const jacket = collection.find((product) => product.slug === "the-waxed-field-jacket");
+  assert.ok(jacket);
+  const grouped = splitByProvider(itemsFromMetadata(metadataForLines([{ slug: jacket.slug, qty: 1, size: "M" }]), {}));
+  assert.equal(grouped.printful.length, 0);
+  assert.equal(grouped.apliiq.length, 0);
+  assert.equal(grouped.manual.length, 1);
+  assert.equal(grouped.manual[0].provider, "manual");
+  assert.equal(metadataForLines([{ slug: jacket.slug, qty: 1, size: "L" }]).item_0_size, "L");
   for (const product of [...PRODUCTS, ...APPAREL]) {
     assert.ok(product.fulfillment.provider);
     assert.ok(product.fulfillment.variantEnv);

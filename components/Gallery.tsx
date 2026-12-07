@@ -34,14 +34,14 @@ export function Gallery({ product }: { product: Product }) {
         className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto lg:grid lg:grid-cols-1 lg:overflow-visible"
       >
         {shots.map((shot, i) => (
-          <div key={shot.src} className="well aspect-[4/5] w-full shrink-0 snap-center !bg-paper lg:w-auto">
+          <div key={shot.src} className="well aspect-[4/5] w-full shrink-0 snap-center lg:w-auto" style={{ background: "#F6F6F6" }}>
             <Image
               src={shot.src}
               alt={shot.alt}
               fill
               priority={i === 0}
               sizes="(min-width:1024px) 58vw, 100vw"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         ))}

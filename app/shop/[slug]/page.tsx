@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PRODUCTS, bySlug, money, productKind } from "@/lib/products";
+import { relatedCollection } from "@/lib/collection";
 import { ApparelStage } from "@/components/ApparelStage";
+import { CollectionStage } from "@/components/CollectionStage";
 import { Gallery } from "@/components/Gallery";
 import { ProductBuy } from "@/components/ProductBuy";
 import { ProductCard } from "@/components/ProductCard";
@@ -30,8 +32,10 @@ export default async function ProductPage({ params }: Params) {
   const p = bySlug((await params).slug);
   if (!p) notFound();
 
-  const same = PRODUCTS.filter((x) => x.slug !== p.slug && productKind(x) === productKind(p));
-  const others = (same.length ? same : PRODUCTS.filter((x) => x.slug !== p.slug)).slice(0, 4);
+  const sameKind = PRODUCTS.filter((x) => x.slug !== p.slug && productKind(x) === productKind(p));
+  const others = p.views?.length
+    ? relatedCollection(p)
+    : (sameKind.length ? sameKind : PRODUCTS.filter((x) => x.slug !== p.slug)).slice(0, 4);
 
   return (
     <div className="pt-[52px]">
@@ -40,6 +44,8 @@ export default async function ProductPage({ params }: Params) {
 
       {p.colorways?.length ? (
         <ApparelStage product={p} />
+      ) : p.views?.length ? (
+        <CollectionStage product={p} />
       ) : (
         <div className="gutter grid grid-cols-1 gap-3 pt-3 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
           <Gallery product={p} />
@@ -55,6 +61,7 @@ export default async function ProductPage({ params }: Params) {
       )}
 
       <section className="gutter pt-16 sm:pt-24">
+        {p.views?.length ? <h2 className="label mb-6 text-mute">You may also like</h2> : null}
         <ul className="grid grid-cols-2 gap-x-3 gap-y-10 pb-28 lg:grid-cols-4">
           {others.map((o) => (
             <li key={o.slug}>
