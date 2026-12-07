@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Pop–Pop's Gnocchi",
+export const metadata: Metadata = pageMeta({
+  title: "Pop-Pop's Gnocchi",
   description:
     "Ricotta cheese gnocchi, in Pop-Pop's handwriting, the family recipe, kept on the site the way the plates are kept.",
-};
+  path: "/gnocchi",
+  image: "/archive/gnocchi-scan.webp",
+});
 
 /* The recipe lives here now, not in a PDF. The scan is the artifact, shown
    large, in his hand, and the transcription underneath is just so it can be
@@ -35,7 +38,7 @@ export default function GnocchiPage() {
   return (
     <div className="pt-[52px]">
       <div className="gutter flex items-baseline justify-between gap-4 border-b border-line py-4">
-        <h1 className="label">Pop&ndash;Pop&rsquo;s gnocchi</h1>
+        <h1 className="label">Pop-Pop&rsquo;s gnocchi</h1>
         <p className="label text-mute">Ricotta cheese gnocchi</p>
       </div>
 

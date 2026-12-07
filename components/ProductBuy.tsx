@@ -1,12 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { money, type Product } from "@/lib/products";
 import { useCart } from "./CartProvider";
 
-export function ProductBuy({ product }: { product: Product }) {
+export function ProductBuy({ product, color }: { product: Product; color?: string }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
+  const [stuck, setStuck] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const target = buttonRef.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setStuck(!entry.isIntersecting);
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  const forSale = product.purchasable !== false && product.inStock;
+
+  function addToCart() {
+    if (forSale) add(product.slug, qty, color);
+  }
 
   return (
     <div className="mt-7">
@@ -32,17 +50,32 @@ export function ProductBuy({ product }: { product: Product }) {
         </div>
 
         <button
-          onClick={() => add(product.slug, qty)}
-          disabled={!product.inStock}
+          ref={buttonRef}
+          onClick={addToCart}
+          disabled={!forSale}
           className="btn btn-solid flex-1"
         >
-          {product.inStock ? "Add to cart" : "Sold out"}
+          {product.purchasable === false ? "Not yet" : product.inStock ? "Add to cart" : "Sold out"}
         </button>
       </div>
 
-      <p className="mt-3 label-sm text-mute">
-        One size, adjustable · Free shipping over $100
-      </p>
+      <div
+        className={
+          stuck
+            ? "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-3.5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+            : "hidden"
+        }
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="label truncate">{product.name}</p>
+            <p className="label tabular-nums text-mute">{money(product.price)}</p>
+          </div>
+          <button onClick={addToCart} disabled={!forSale} className="btn btn-solid shrink-0">
+            {product.purchasable === false ? "Not yet" : product.inStock ? "Add to cart" : "Sold out"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

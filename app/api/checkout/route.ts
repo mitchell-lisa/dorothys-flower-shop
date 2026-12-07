@@ -1,4 +1,12 @@
 import { NextResponse } from "next/server";
+import { checkoutOrigin } from "@/lib/checkout";
+import {
+  CHECKOUT_BAD_REQUEST_MESSAGE,
+  CHECKOUT_EMPTY_MESSAGE,
+  CHECKOUT_UNAVAILABLE_MESSAGE,
+  SHOP_CLOSED_MESSAGE,
+} from "@/lib/copy";
+import { metadataForLines } from "@/lib/fulfillment";
 import { bySlug, SHIPPING_FLAT, FREE_SHIPPING_OVER } from "@/lib/products";
 
 export const runtime = "nodejs";
@@ -6,62 +14,86 @@ export const runtime = "nodejs";
 /**
  * Stripe Checkout.
  *
- * To turn this on: add STRIPE_SECRET_KEY in the Vercel project settings
- * (Settings → Environment Variables) and redeploy. Nothing else is needed;
- * line items are built from lib/products.ts at request time, so there is no
- * product catalogue to keep in sync inside Stripe.
+ * Prices, SKUs and supplier metadata come from lib/products.ts.
+ * STRIPE_SECRET_KEY is read from the environment. Until it is set, shoppers
+ * see the shop-closed line and never an internal error.
  */
 export async function POST(req: Request) {
-  const key = process.env.STRIPE_SECRET_KEY;
+  try {
+    return await createCheckout(req);
+  } catch {
+    console.error(JSON.stringify({ event: "checkout_failed" }));
+    return NextResponse.json({ error: CHECKOUT_UNAVAILABLE_MESSAGE, code: "unavailable" }, { status: 500 });
+  }
+}
 
-  let lines: { slug: string; qty: number }[] = [];
+async function createCheckout(req: Request) {
+  const key = process.env.STRIPE_SECRET_KEY?.trim();
+
+  let lines: { slug: string; qty: number; color?: string }[] = [];
   try {
     const body = await req.json();
     lines = Array.isArray(body?.lines) ? body.lines : [];
   } catch {
-    return NextResponse.json({ error: "Malformed request." }, { status: 400 });
+    return NextResponse.json({ error: CHECKOUT_BAD_REQUEST_MESSAGE, code: "bad_request" }, { status: 400 });
   }
 
-  const items = lines
-    .map((l) => ({ product: bySlug(String(l.slug)), qty: Math.max(1, Math.min(10, Number(l.qty) || 1)) }))
-    .filter((l): l is { product: NonNullable<ReturnType<typeof bySlug>>; qty: number } => Boolean(l.product));
+  const items = lines.flatMap((line) => {
+    const product = bySlug(String(line.slug));
+    if (!product || product.purchasable === false) return [];
+    return [{
+      product,
+      qty: Math.max(1, Math.min(10, Number(line.qty) || 1)),
+      color: typeof line.color === "string" ? line.color : undefined,
+    }];
+  });
 
   if (!items.length) {
-    return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
+    return NextResponse.json({ error: CHECKOUT_EMPTY_MESSAGE, code: "empty" }, { status: 400 });
   }
 
   if (!key) {
-    return NextResponse.json(
-      {
-        error:
-          "Checkout isn't switched on yet. Add STRIPE_SECRET_KEY to the project's environment variables to take orders.",
-      },
-      { status: 503 },
-    );
+    return NextResponse.json({ error: SHOP_CLOSED_MESSAGE, code: "closed" }, { status: 503 });
   }
 
-  const origin = req.headers.get("origin") ?? new URL(req.url).origin;
-  const subtotal = items.reduce((n, i) => n + i.product.price * i.qty, 0);
+  const origin = checkoutOrigin(req.url);
+  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const shipping = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
+  const meta = metadataForLines(items.map((item) => ({ slug: item.product.slug, qty: item.qty, color: item.color })));
 
   const form = new URLSearchParams();
   form.set("mode", "payment");
   form.set("success_url", `${origin}/success?session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${origin}/shop`);
   form.set("billing_address_collection", "auto");
+  form.set("phone_number_collection[enabled]", "true");
   form.append("shipping_address_collection[allowed_countries][0]", "US");
   form.append("shipping_address_collection[allowed_countries][1]", "CA");
 
-  items.forEach((it, i) => {
-    form.set(`line_items[${i}][quantity]`, String(it.qty));
-    form.set(`line_items[${i}][price_data][currency]`, "usd");
-    form.set(`line_items[${i}][price_data][unit_amount]`, String(it.product.price * 100));
-    form.set(`line_items[${i}][price_data][product_data][name]`, it.product.name);
+  Object.entries(meta).forEach(([name, value]) => form.set(`metadata[${name}]`, value));
+
+  items.forEach((item, index) => {
+    const fulfillment = item.product.fulfillment;
+    form.set(`line_items[${index}][quantity]`, String(item.qty));
+    form.set(`line_items[${index}][price_data][currency]`, "usd");
+    form.set(`line_items[${index}][price_data][unit_amount]`, String(item.product.price * 100));
+    form.set(`line_items[${index}][price_data][product_data][name]`, item.product.name);
     form.set(
-      `line_items[${i}][price_data][product_data][description]`,
-      [it.product.blank, it.product.colour].filter(Boolean).join(", "),
+      `line_items[${index}][price_data][product_data][description]`,
+      [item.product.blank, item.product.color, fulfillment.blankModel].filter(Boolean).join(", "),
     );
-    form.set(`line_items[${i}][price_data][product_data][images][0]`, `${origin}${it.product.images.front}`);
+    form.set(
+      `line_items[${index}][price_data][product_data][images][0]`,
+      `${origin}${item.product.images.front}`,
+    );
+    form.set(`line_items[${index}][price_data][product_data][metadata][sku]`, fulfillment.sku);
+    form.set(`line_items[${index}][price_data][product_data][metadata][slug]`, item.product.slug);
+    form.set(`line_items[${index}][price_data][product_data][metadata][fulfillment_provider]`, fulfillment.provider);
+    form.set(`line_items[${index}][price_data][product_data][metadata][blank_model]`, fulfillment.blankModel);
+    form.set(`line_items[${index}][price_data][product_data][metadata][colorway]`, item.color ?? fulfillment.colorway);
+    if (fulfillment.printfulProductId) {
+      form.set(`line_items[${index}][price_data][product_data][metadata][printful_product_id]`, fulfillment.printfulProductId);
+    }
   });
 
   form.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
@@ -71,6 +103,7 @@ export async function POST(req: Request) {
     "shipping_options[0][shipping_rate_data][display_name]",
     shipping === 0 ? "Free shipping" : "Standard shipping",
   );
+  form.set("shipping_options[0][shipping_rate_data][metadata][rule]", shipping === 0 ? "free_over_100" : "flat_6");
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
@@ -81,12 +114,15 @@ export async function POST(req: Request) {
     body: form,
   });
 
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    return NextResponse.json(
-      { error: data?.error?.message ?? "Stripe rejected the request." },
-      { status: 502 },
-    );
+    console.error(JSON.stringify({
+      event: "checkout_failed",
+      status: res.status,
+      type: data?.error?.type ?? "unknown",
+      code: data?.error?.code ?? "unknown",
+    }));
+    return NextResponse.json({ error: CHECKOUT_UNAVAILABLE_MESSAGE, code: "unavailable" }, { status: 502 });
   }
   return NextResponse.json({ url: data.url });
 }

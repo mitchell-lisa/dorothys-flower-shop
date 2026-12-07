@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "next": "^16.2.4",
@@ -21,6 +22,13 @@
     "playwright": "^1.56.0",
     "postcss": "8.4.47",
     "tailwindcss": "3.4.14",
+    "tsx": "^4.23.15",
     "typescript": "5.5.4"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ]
 }

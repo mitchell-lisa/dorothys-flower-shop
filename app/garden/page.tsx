@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The Garden",
   description:
     "A field guide, loosely kept: the flowers and plants of Dorothy's Flower Shop, photographed and filed.",
-};
+  path: "/garden",
+  image: "/garden/flower-01.webp",
+});
 
 const pad = (n: number) => String(n).padStart(3, "0");
 const GARDEN = Array.from({ length: 42 }, (_, i) => `/garden/plant-${pad(i + 1)}.webp`);
@@ -22,7 +25,7 @@ export default function GardenPage() {
           <li key={src} className="well aspect-square">
             <Image
               src={src}
-              alt=""
+              alt={`Botanical plate ${pad(i + 1)} from the Dorothy's garden`}
               fill
               loading={i < 12 ? "eager" : "lazy"}
               sizes="(min-width:1024px) 16vw, (min-width:640px) 24vw, 32vw"

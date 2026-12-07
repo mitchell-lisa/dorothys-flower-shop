@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export function Newsletter() {
+export function Newsletter({
+  button = "Sign up",
+  source,
+}: {
+  button?: string;
+  source?: string;
+}) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
@@ -14,7 +20,7 @@ export function Newsletter() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -36,9 +42,11 @@ export function Newsletter() {
         <p className="text-mute">{msg}</p>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-2">
-          <label htmlFor="nl-email" className="sr-only">Email address</label>
+          <label htmlFor={source === "access" ? "access-email" : "nl-email"} className="sr-only">
+            Email address
+          </label>
           <input
-            id="nl-email"
+            id={source === "access" ? "access-email" : "nl-email"}
             type="email"
             required
             value={email}
@@ -47,7 +55,7 @@ export function Newsletter() {
             className="min-w-0 border border-line bg-transparent px-3 py-2.5 text-ink placeholder:text-mute focus:border-ink focus:outline-none"
           />
           <button type="submit" disabled={state === "sending"} className="btn btn-ghost">
-            {state === "sending" ? "Sending" : "Sign up"}
+            {state === "sending" ? "Sending" : button}
           </button>
         </form>
       )}
