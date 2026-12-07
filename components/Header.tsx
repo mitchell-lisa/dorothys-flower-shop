@@ -2,32 +2,37 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { useDialogFocus } from "./useDialogFocus";
 
 const SHOP = [
-  { href: "/shop?kind=hats", label: "Hats" },
+  { href: "/shop", label: "Shop (All)", kind: "all" },
+  { href: "/shop?kind=men", label: "Men", kind: "men" },
+  { href: "/shop?kind=women", label: "Women", kind: "women" },
+  { href: "/shop?kind=hats", label: "Hats", kind: "hats" },
 ];
 
 const EXPLORE = [
-  { href: "/about", label: "The story" },
-  { href: "/archive", label: "Archive" },
-  { href: "/garden", label: "The garden" },
-  { href: "/gnocchi", label: "Pop-Pop's gnocchi" },
-  { href: "/shipping", label: "Shipping & returns" },
+  { href: "/about", label: "The story", kind: "" },
+  { href: "/archive", label: "Archive", kind: "" },
+  { href: "/garden", label: "The garden", kind: "" },
+  { href: "/gnocchi", label: "Pop-Pop's gnocchi", kind: "" },
+  { href: "/shipping", label: "Shipping & returns", kind: "" },
 ];
 
 export function Header() {
   const { count, setOpen } = useCart();
   const path = usePathname();
+  const search = useSearchParams();
+  const kind = search.get("kind");
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   useDialogFocus(menu, navRef);
 
-  useEffect(() => setMenu(false), [path]);
+  useEffect(() => setMenu(false), [path, kind]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -116,7 +121,7 @@ export function Header() {
         aria-hidden={!menu}
         aria-modal={menu || undefined}
         {...(menu ? {} : { inert: true })}
-        className={`fixed bottom-0 left-0 top-[52px] z-40 w-[min(20rem,85vw)] bg-transparent text-white transition-transform duration-300 ease-out ${
+        className={`fixed bottom-0 left-0 top-[52px] z-40 w-[min(20rem,85vw)] bg-ink text-white transition-transform duration-300 ease-out ${
           menu ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -128,13 +133,24 @@ export function Header() {
             <div key={title as string} className="mb-9 last:mb-0">
               <p className="label text-white/70">{title as string}</p>
               <ul className="mt-4 space-y-3.5">
-                {(items as typeof SHOP).map((n) => (
-                  <li key={n.href + n.label}>
-                    <Link href={n.href} className="label link-quiet">
-                      {n.label}
-                    </Link>
-                  </li>
-                ))}
+                {(items as typeof SHOP).map((n) => {
+                  const current =
+                    n.href.startsWith("/shop")
+                      ? path === "/shop" && (n.kind === "all" ? !kind || kind === "all" : kind === n.kind)
+                      : path === n.href;
+                  return (
+                    <li key={n.href + n.label}>
+                      <Link
+                        href={n.href}
+                        aria-current={current ? "page" : undefined}
+                        className={`label link-quiet ${current ? "link-on" : ""}`}
+                        onClick={() => setMenu(false)}
+                      >
+                        {n.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

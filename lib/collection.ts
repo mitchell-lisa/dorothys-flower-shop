@@ -35,6 +35,7 @@ function piece(
     blank: null,
     closure: null,
     decoration: "Ivory interior woven label",
+    ground: "#F6F6F6",
     inStock: true,
     views,
     images: { front: views[0], angle: views[1] ?? views[0] },

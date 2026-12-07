@@ -19,7 +19,7 @@ export function CollectionStage({ product }: { product: Product }) {
   const [stuck, setStuck] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const ground = product.ground ?? "#efe6dc";
+  const ground = "#F6F6F6";
 
   useEffect(() => {
     const target = buttonRef.current;

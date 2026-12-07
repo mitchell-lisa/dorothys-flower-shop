@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { sans } from "./fonts/sans";
 import { serif } from "./fonts/serif";
@@ -48,7 +49,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <Header />
+          <Suspense>
+            <Header />
+          </Suspense>
           <main id="main">{children}</main>
           <Footer />
           <CartDrawer />
