@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { featuredSlide } from "@/lib/family-slides";
 import { pageMeta } from "@/lib/meta";
 import { storeJsonLd } from "@/lib/schema";
 
-const EARLIER = featuredSlide("b14-07");
-const LATER = featuredSlide("b13-20");
+/** b13-72. The mount was never dated, so the page shows no date. */
+const HERO =
+  "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_canoe-trip_men-standing-driveway-yellow-house_33.jpg";
 
 export const metadata: Metadata = pageMeta({
   title: "The Story",
   description:
     "Before it was a flower shop, it was a feed store. Before it was a brand, it was a family. The story of Dorothy's Flower Shop, kept.",
   path: "/about",
-  image: "/archive/family-photo.webp",
+  image: HERO,
 });
 
 /* The prose survives. It is the reason the brand exists. What changes is that
@@ -27,8 +27,8 @@ export default function AboutPage() {
       {/* full-bleed opener */}
       <section className="relative h-[70vh] min-h-[420px] w-full bg-bone">
         <Image
-          src="/archive/family-photo.webp"
-          alt="A photograph of the family"
+          src={HERO}
+          alt="A family photograph"
           fill
           priority
           sizes="100vw"
@@ -75,19 +75,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="pt-16 sm:pt-24">
-        <div className="relative h-[60vh] min-h-[360px] w-full bg-bone">
-          <Image
-            src={EARLIER.src}
-            alt="A family photograph"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        {EARLIER.date ? <p className="gutter py-3 text-mute">{EARLIER.date}</p> : null}
-      </section>
-
       {/* the sign, at size, with a caption and nothing else */}
       <section className="pt-16 sm:pt-24">
         <div className="well flex h-[60vh] min-h-[360px] w-full items-center justify-center">
@@ -123,19 +110,6 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-      </section>
-
-      <section className="pt-16 sm:pt-24">
-        <div className="relative h-[52vh] min-h-[320px] w-full bg-bone">
-          <Image
-            src={LATER.src}
-            alt="A family photograph"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        {LATER.date ? <p className="gutter py-3 text-mute">{LATER.date}</p> : null}
       </section>
 
       {/* now */}
