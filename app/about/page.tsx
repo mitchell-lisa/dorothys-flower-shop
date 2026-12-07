@@ -75,24 +75,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* the sign, at size, with a caption and nothing else */}
-      <section className="pt-16 sm:pt-24">
-        <div className="well flex h-[60vh] min-h-[360px] w-full items-center justify-center">
-          <div className="relative h-[70%] w-[min(30rem,80vw)]">
-            <Image
-              src="/archive/sign.webp"
-              alt="The original hand-painted shop sign"
-              fill
-              sizes="(min-width:640px) 30rem, 80vw"
-              className="object-contain"
-            />
-          </div>
-        </div>
-        <p className="gutter py-3 label text-mute">
-          Plate I: the sign, 55 North Main Street
-        </p>
-      </section>
-
       {/* five things, a plain row of small type */}
       <section className="gutter pt-16 sm:pt-24">
         <h2 className="label border-b border-line pb-3">Five things kept</h2>
