@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlateFrame } from "@/components/LookFrame";
 import { pageMeta } from "@/lib/meta";
-import { LOOKBOOK } from "@/lib/lookbook";
+import { LOOKBOOK, LOOKBOOK_IMAGE } from "@/lib/lookbook";
 
 export const metadata: Metadata = pageMeta({
   title: "Volume One, Glassboro",
   description: "Volume One, Glassboro.",
   path: "/lookbook",
-  image: "/volume/01-in-the-surf-wildwood-villas-villas-n-j.jpg",
+  image: LOOKBOOK_IMAGE,
 });
 
 export default function LookbookPage() {
@@ -32,13 +32,17 @@ export default function LookbookPage() {
             );
           }
           return (
-            <PlateFrame
-              key={block.plate.src}
-              plate={block.plate}
-              ratio="aspect-[3/2]"
-              sizes="100vw"
-              priority={index === 0}
-            />
+            <figure key={block.plate.src}>
+              <PlateFrame
+                plate={block.plate}
+                ratio="aspect-[3/2]"
+                sizes="100vw"
+                priority={index === 0}
+              />
+              {block.plate.date ? (
+                <p className="gutter py-2 text-mute">{block.plate.date}</p>
+              ) : null}
+            </figure>
           );
         })}
       </div>

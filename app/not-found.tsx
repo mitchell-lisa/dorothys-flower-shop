@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { featuredSlide } from "@/lib/family-slides";
+
+const BAND = featuredSlide("b14-08");
 
 export default function NotFound() {
   return (
@@ -13,21 +16,17 @@ export default function NotFound() {
         <Link href="/archive" className="btn btn-ghost">The archive</Link>
       </div>
 
-      {/* an empty clay court, weeds coming through, the right picture for a
-          page that isn't where you left it */}
       <figure className="mt-14 w-full max-w-xl">
         <div className="well aspect-[3/2]">
           <Image
-            src="/editorial/court-editorial.webp"
-            alt="An empty clay tennis court with weeds growing through it"
+            src={BAND.src}
+            alt="A family photograph"
             fill
             sizes="(min-width:640px) 36rem, 100vw"
             className="object-cover"
           />
         </div>
-        <figcaption className="mt-3 label-sm text-mute">
-          An empty court, somewhere sunny
-        </figcaption>
+        {BAND.date ? <p className="mt-3 text-mute">{BAND.date}</p> : null}
       </figure>
     </div>
   );

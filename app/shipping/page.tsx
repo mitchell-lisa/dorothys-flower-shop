@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { featuredSlide } from "@/lib/family-slides";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { SHOP } from "@/lib/products";
 import { pageMeta } from "@/lib/meta";
+
+const BAND = featuredSlide("b13-33");
 
 export const metadata: Metadata = pageMeta({
   title: "Shipping & Returns",
   description: "How Dorothy's Flower Shop packs, posts, and puts things right. Made to order in Glassboro, New Jersey.",
   path: "/shipping",
-  image: "/editorial/rowboat-wide.webp",
+  image: BAND.src,
 });
 
 const BLOCKS: [string, string[]][] = [
@@ -44,14 +47,15 @@ export default function ShippingPage() {
 
       <div className="relative h-[42vh] min-h-[280px] w-full bg-bone">
         <Image
-          src="/editorial/rowboat-wide.webp"
-          alt="A red rescue rowboat on an empty pebble beach"
+          src={BAND.src}
+          alt="A family photograph"
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
       </div>
+      {BAND.date ? <p className="gutter py-3 text-mute">{BAND.date}</p> : null}
 
       <div className="gutter grid gap-x-10 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-4">
         {BLOCKS.map(([title, paras]) => (

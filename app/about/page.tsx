@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { featuredSlide } from "@/lib/family-slides";
 import { pageMeta } from "@/lib/meta";
 import { storeJsonLd } from "@/lib/schema";
+
+const EARLIER = featuredSlide("b14-07");
+const LATER = featuredSlide("b13-20");
 
 export const metadata: Metadata = pageMeta({
   title: "The Story",
@@ -71,18 +75,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* the old country, as it looks now, no towns named, same rule as the plates */}
       <section className="pt-16 sm:pt-24">
         <div className="relative h-[60vh] min-h-[360px] w-full bg-bone">
           <Image
-            src="/editorial/steps-wide.webp"
-            alt="Café tables and chairs set out on a wide stone staircase"
+            src={EARLIER.src}
+            alt="A family photograph"
             fill
             sizes="100vw"
             className="object-cover"
           />
         </div>
-        <p className="gutter py-3 label text-mute">The old country, as it looks now</p>
+        {EARLIER.date ? <p className="gutter py-3 text-mute">{EARLIER.date}</p> : null}
       </section>
 
       {/* the sign, at size, with a caption and nothing else */}
@@ -122,18 +125,17 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      {/* summer, kept */}
       <section className="pt-16 sm:pt-24">
         <div className="relative h-[52vh] min-h-[320px] w-full bg-bone">
           <Image
-            src="/editorial/umbrellas-wide.webp"
-            alt="Rows of yellow beach umbrellas under a deep blue sky"
+            src={LATER.src}
+            alt="A family photograph"
             fill
             sizes="100vw"
             className="object-cover"
           />
         </div>
-        <p className="gutter py-3 label text-mute">Summer, kept</p>
+        {LATER.date ? <p className="gutter py-3 text-mute">{LATER.date}</p> : null}
       </section>
 
       {/* now */}

@@ -13,8 +13,12 @@ export function PlateFrame({
   sizes: string;
   priority?: boolean;
 }) {
+  const sized = Boolean(plate.w && plate.h);
   const frame = (
-    <div className={`relative w-full bg-bone ${ratio}`}>
+    <div
+      className={`relative w-full bg-bone ${sized ? "" : ratio}`}
+      style={sized ? { aspectRatio: `${plate.w} / ${plate.h}` } : undefined}
+    >
       <Image
         src={plate.src}
         alt={plate.alt}

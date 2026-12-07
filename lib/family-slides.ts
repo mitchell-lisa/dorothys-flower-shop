@@ -1,0 +1,98 @@
+/** Featured family slides from the archive. A date is set only when the mount has one. */
+
+export type FamilySlide = {
+  id: string;
+  src: string;
+  w: number;
+  h: number;
+  date?: string;
+};
+
+export const FEATURED: FamilySlide[] = [
+  { id: "b14-07", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1968-06_porch-cards_boy-brown-robe-holding-white_01.jpg", w: 480, h: 352, date: "Jun 1968" },
+  { id: "b12-31", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1968-10_front-yard_same-little-girl-standing-lawn_04.jpg", w: 325, h: 480, date: "Oct 1968" },
+  { id: "b13-20", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1974-07_cars-motorcycles_mustang-parked-driveway-red-brick_01.jpg", w: 480, h: 313, date: "Jul 1974" },
+  { id: "b13-33", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1975-02_misc-1975_travelers-bags-luggage-roadway-overpass_03.jpg", w: 480, h: 323, date: "Feb 1975" },
+  { id: "b12-182", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1975-05_banquet_smiling-woman-navy-floral-blouse_17.jpg", w: 480, h: 319, date: "May 1975" },
+  { id: "b12-223", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1975-05_basketball_basketball-players-dark-jerseys-23_01.jpg", w: 480, h: 315, date: "May 1975" },
+  { id: "b12-46", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1975-08_docks-boats_man-red-cap-hosing-down_02.jpg", w: 480, h: 321, date: "Aug 1975" },
+  { id: "b13-113", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1975-08_animal-park-trip_tiger-lying-grass-pond-trees_11.jpg", w: 480, h: 318, date: "Aug 1975" },
+  { id: "b12-202", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-01_christmas_christmas-tree-tinsel-lights-above_01.jpg", w: 337, h: 480, date: "Jan 1976" },
+  { id: "b14-18", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-03_family_tall-young-man-girl-red_02.jpg", w: 480, h: 316, date: "Mar 1976" },
+  { id: "b14-21", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-03_dorothys-shop-finds_basket-pastel-yellow-flowers-wine_01.jpg", w: 332, h: 480, date: "Mar 1976" },
+  { id: "b14-27", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-03_dorothys-shop-finds_large-pink-white-rose-carnation_02.jpg", w: 480, h: 313, date: "Mar 1976" },
+  { id: "b14-11", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-05_misc-1976_smiling-young-men-arms-around_04.jpg", w: 480, h: 320, date: "May 1976" },
+  { id: "b12-159", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-08_wedding_bride-veil-groom-powder-blue_03.jpg", w: 480, h: 320, date: "Aug 1976" },
+  { id: "b14-68", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-08_misc-1976_young-women-posed-wood-paneling_09.jpg", w: 480, h: 319, date: "Aug 1976" },
+  { id: "b14-80", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-08_wedding_dark-car-soap-writing-window_11.jpg", w: 480, h: 324, date: "Aug 1976" },
+  { id: "b14-82", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-08_wedding_smiling-woman-white-bonnet-plaid_13.jpg", w: 480, h: 321, date: "Aug 1976" },
+  { id: "b12-226", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1976-10_football-1976_football-team-sideline-white-jerseys_02.jpg", w: 480, h: 324, date: "Oct 1976" },
+  { id: "b12-194", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1977-06_graduation_graduates-blue-gowns-lined-rows_03.jpg", w: 480, h: 324, date: "Jun 1977" },
+  { id: "b13-48", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1977-09_canoe-trip_person-leaning-canoe-rocky-shore_09.jpg", w: 480, h: 327, date: "Sep 1977" },
+  { id: "b13-58", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1977-09_canoe-trip_still-lake-tree-reflections-canoe_15.jpg", w: 480, h: 317, date: "Sep 1977" },
+  { id: "b13-65", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1977-09_canoe-trip_people-canoe-rocky-wooded-shore_18.jpg", w: 480, h: 326, date: "Sep 1977" },
+  { id: "b13-83", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1977-09_canoe-trip_group-people-canoe-driftwood-strewn_24.jpg", w: 480, h: 314, date: "Sep 1977" },
+  { id: "b14-08", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1977-12_winter-woods_men-dog-leafy-dirt-road_03.jpg", w: 480, h: 320, date: "Dec 1977" },
+  { id: "b13-04", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-02_nassau-cruise_people-cars-gathered-sunny-waterfront_03.jpg", w: 480, h: 319, date: "Feb 1978" },
+  { id: "b8-16", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-03_dorothys-shop-finds_man-plaid-jacket-sunglasses-holding_03.jpg", w: 480, h: 329, date: "Mar 1978" },
+  { id: "b8-18", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-03_dorothys-shop-finds_red-carnation-heart-arrangements-funeral_04.jpg", w: 480, h: 317, date: "Mar 1978" },
+  { id: "b9-05", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-03_dorothys-shop-finds_funeral-sprays-red-carnation-heart_05.jpg", w: 328, h: 480, date: "Mar 1978" },
+  { id: "b12-88", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-10_canoe-outing_shirtless-man-paddling-canoe-green_03.jpg", w: 480, h: 326, date: "Oct 1978" },
+  { id: "b12-105", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_dorothys-shop-finds_white-mint-carnation-heart-sympathy_07.jpg", w: 480, h: 359, date: "Nov 1978" },
+  { id: "b12-109", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_dorothys-shop-finds_large-white-carnation-spray-yellow_08.jpg", w: 480, h: 315, date: "Nov 1978" },
+  { id: "b12-119", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_dorothys-shop-finds_white-carnation-funeral-cross-ribbon_09.jpg", w: 320, h: 480, date: "Nov 1978" },
+  { id: "b12-120", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_dorothys-shop-finds_red-carnation-heart-white-orchid_10.jpg", w: 480, h: 331, date: "Nov 1978" },
+  { id: "b12-192", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_football-1978_row-players-white-jerseys-41_04.jpg", w: 480, h: 320, date: "Nov 1978" },
+  { id: "b12-219", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_football-1978_spectators-red-tan-coats-standing_06.jpg", w: 480, h: 316, date: "Nov 1978" },
+  { id: "b12-95", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1978-11_dorothys-shop-finds_large-arrangement-carnations-mums-peach_06.jpg", w: 480, h: 324, date: "Nov 1978" },
+  { id: "b12-12", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1981-01_football-1981_football-team-lined-along-sideline_02.jpg", w: 480, h: 341, date: "Jan 1981" },
+  { id: "b12-13", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1981-01_football-1981_wider-view-same-stadium-team_03.jpg", w: 480, h: 322, date: "Jan 1981" },
+  { id: "b14-31", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/1981-01_birthday-party_man-moustache-woman-blowing-out_06.jpg", w: 480, h: 318, date: "Jan 1981" },
+  { id: "b11-20", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_victorian-festival_people-period-costume-yellow-fall_07.jpg", w: 480, h: 313 },
+  { id: "b11-26", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_dorothys-flower-shop-delivery-van_12.jpg", w: 480, h: 319 },
+  { id: "b11-34", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_soccer-race-cars_youth-soccer-teams-gold-maroon_04.jpg", w: 480, h: 314 },
+  { id: "b12-135", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_large-basket-arrangement-yellow-orange_15.jpg", w: 480, h: 319 },
+  { id: "b12-139", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_flower-shop-cooler-easter-lilies_16.jpg", w: 480, h: 311 },
+  { id: "b12-141", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_girls-kneeling-slate-floor-baby_17.jpg", w: 480, h: 326 },
+  { id: "b12-162", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_wedding_wedding-party-posed-steps-about_28.jpg", w: 480, h: 319 },
+  { id: "b12-177", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_family-dog-german-shepherd_german-shepherd-walking-toward-camera_10.jpg", w: 480, h: 325 },
+  { id: "b12-178", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_covered-bridge-outing_covered-bridge-end-gravel-road_05.jpg", w: 480, h: 316 },
+  { id: "b12-188", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_family-dog-german-shepherd_hiker-orange-backpack-german-shepherd_11.jpg", w: 480, h: 326 },
+  { id: "b12-201", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_girls-sitting-brick-hearth-step_18.jpg", w: 480, h: 323 },
+  { id: "b12-21", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_victorian-festival_woman-young-man-colonial-costume_13.jpg", w: 480, h: 311 },
+  { id: "b12-227", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_grandparents-party_toddler-blue-overalls-teen-girl_05.jpg", w: 480, h: 321 },
+  { id: "b12-28", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_victorian-festival_nuns-children-colonial-costume-fall_14.jpg", w: 480, h: 315 },
+  { id: "b12-66", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_flowering-branch-silver-white-blossoms_13.jpg", w: 480, h: 338 },
+  { id: "b12-74", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_football-maroon-gold_football-huddles-field-sunset-tree_04.jpg", w: 480, h: 320 },
+  { id: "b12-76", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_flower-shop-interior-orange-yellow_14.jpg", w: 480, h: 316 },
+  { id: "b12-79", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_wedding_bride-veil-lifted-onto-shoulders_24.jpg", w: 480, h: 319 },
+  { id: "b12-84", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_covered-bridge-outing_gray-covered-bridge-creek-bare_02.jpg", w: 480, h: 332 },
+  { id: "b12-93", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_graduation_graduation-procession-colorful-robes-sta_05.jpg", w: 480, h: 327 },
+  { id: "b13-02", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_glassboro-little-league_youth-baseball-team-white-red_01.jpg", w: 480, h: 320 },
+  { id: "b13-07", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_pool-swim-days_girl-mid-leap-into-backyard_03.jpg", w: 480, h: 327 },
+  { id: "b13-111", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_nassau-cruise_crowded-caribbean-style-straw-market_14.jpg", w: 480, h: 327 },
+  { id: "b13-114", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_glassboro-little-league_glassboro-little-league-team-white_04.jpg", w: 480, h: 319 },
+  { id: "b13-23", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_backyard-summer_women-sitting-lawn-chairs-trees_03.jpg", w: 480, h: 317 },
+  { id: "b13-26", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_cars-motorcycles_person-riding-or-posing-honda_06.jpg", w: 480, h: 319 },
+  { id: "b13-30", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_nassau-cruise_sunny-colonial-port-street-pastel_09.jpg", w: 480, h: 321 },
+  { id: "b13-50", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_other_smiling-woman-holding-baby-brick_16.jpg", w: 480, h: 321 },
+  { id: "b13-68", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_cars-motorcycles_people-laughing-together-seats-car_07.jpg", w: 480, h: 312 },
+  { id: "b13-75", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_sailing-day_man-black-white-striped-shirt_01.jpg", w: 329, h: 480 },
+  { id: "b13-81", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_canoe-trip_close-steam-locomotive-headlight-smokebo_38.jpg", w: 480, h: 328 },
+  { id: "b13-93", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_sailing-day_shirtless-man-woman-yellow-top_02.jpg", w: 480, h: 303 },
+  { id: "b13-96", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_sailing-day_woman-black-white-striped-shirt_04.jpg", w: 322, h: 480 },
+  { id: "b13-99", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_canoe-trip_people-standing-old-steam-locomotive_42.jpg", w: 480, h: 310 },
+  { id: "b14-32", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_other_football-game-seen-sideline-gold_04.jpg", w: 480, h: 317 },
+  { id: "b14-37", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_football-1981_football-team-lined-dark-jerseys_10.jpg", w: 480, h: 265 },
+  { id: "b14-47", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_brick-house-front-yard_woman-pink-suit-small-girl_14.jpg", w: 323, h: 480 },
+  { id: "b14-58", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_group-portraits_nuns-habits-posed-path-wooded_07.jpg", w: 480, h: 299 },
+  { id: "b2-15", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_christmas_girl-christmas-tree_05.jpg", w: 332, h: 480 },
+  { id: "b6-03", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_brick-house-front-yard_older-woman-white-bonnet-pink_07.jpg", w: 480, h: 319 },
+  { id: "b6-12", src: "https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_dorothys-shop-finds_white-easter-lily-against-bank_11.jpg", w: 480, h: 322 },
+];
+
+export function featuredSlide(id: string): FamilySlide {
+  const slide = FEATURED.find((item) => item.id === id);
+  if (!slide) throw new Error(`Missing family slide ${id}`);
+  return slide;
+}

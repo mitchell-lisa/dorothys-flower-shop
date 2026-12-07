@@ -8,8 +8,6 @@ const cached = [
   "/product/:path*",
   "/garden/:path*",
   "/archive/:path*",
-  "/editorial/:path*",
-  "/opening/:path*",
   "/logo/:path*",
   "/favicon.ico",
   "/icon-32.png",
@@ -19,6 +17,13 @@ const cached = [
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "vl5nrumgart783fg.public.blob.vercel-storage.com",
+        pathname: "/archive/**",
+      },
+    ],
   },
   async headers() {
     return cached;

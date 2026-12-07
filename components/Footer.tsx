@@ -63,9 +63,6 @@ export function Footer() {
             <p>&copy; {new Date().getFullYear()} Dorothy&rsquo;s Flower Shop</p>
             <p>Glassboro, New Jersey</p>
           </div>
-          <p className="mt-4 max-w-text">
-            Archive photographs: Library of Congress, Prints and Photographs Division; Boston Public Library, Tichnor Brothers Collection (CC BY 2.0).
-          </p>
         </div>
       </div>
     </footer>

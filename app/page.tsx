@@ -1,6 +1,4 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { HomeBelow } from "@/components/HomeBelow";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMeta } from "@/lib/meta";
 import { storeJsonLd } from "@/lib/schema";
@@ -12,10 +10,8 @@ export const metadata: Metadata = pageMeta({
   image: "/archive/sign.webp",
 });
 
-/* The front of the shop is Mitchell's garden film: the flowers play
-   full-viewport under the header, and the menu top-left is the way in.
-   The picture stays his GIF (animated WebP where the browser can play it).
-   Editorial bands sit below the fold. */
+/* The front of the shop is Mitchell's garden film, full viewport under the header.
+   The picture stays his GIF (animated WebP where the browser can play it). */
 export default function Home() {
   return (
     <>
@@ -34,17 +30,9 @@ export default function Home() {
             className="h-full w-full object-cover"
           />
         </picture>
-
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/40 to-transparent" />
         <h1 className="sr-only">Dorothy&rsquo;s Flower Shop</h1>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 gutter pb-8">
-          <Link href="/shop" className="label text-white hero-link">
-            Shop the hats
-          </Link>
-        </div>
       </section>
-      <HomeBelow />
     </>
   );
 }
