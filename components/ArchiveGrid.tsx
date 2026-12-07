@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import type { ArchiveTile } from "@/lib/archive-roll";
+import { useDialogFocus } from "@/components/useDialogFocus";
 
 const PAGE = 40;
 
@@ -9,7 +10,9 @@ export function ArchiveGrid({ tiles }: { tiles: ArchiveTile[] }) {
   const [count, setCount] = useState(Math.min(PAGE, tiles.length));
   const [open, setOpen] = useState<number | null>(null);
   const sentinel = useRef<HTMLLIElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  useDialogFocus(open !== null, dialogRef);
 
   useEffect(() => {
     const node = sentinel.current;
@@ -95,10 +98,12 @@ export function ArchiveGrid({ tiles }: { tiles: ArchiveTile[] }) {
 
       {slide ? (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Photograph"
-          className="fixed inset-0 z-[60] flex flex-col bg-paper"
+          tabIndex={-1}
+          className="fixed inset-0 z-[60] flex flex-col bg-paper outline-none"
         >
           <div className="flex justify-end gutter py-3">
             <button type="button" onClick={() => setOpen(null)} className="label min-h-11">
