@@ -5,15 +5,27 @@ export function Mount({
   slide,
   priority = false,
   full = false,
+  native = false,
+  large = false,
 }: {
   slide: Frame;
   priority?: boolean;
-  /** Featured frames use the 1600px file. The roll uses the 480px thumb. */
+  /** Shop row uses the 1600px file. Everything else uses the 480px thumb. */
   full?: boolean;
+  /** Keep the slide's own orientation instead of a shared 3:2 window. */
+  native?: boolean;
+  large?: boolean;
 }) {
   return (
-    <span className="block bg-mount p-1.5 pb-2 ring-1 ring-inset ring-rule sm:p-2 sm:pb-2.5">
-      <span className="relative block aspect-[3/2] overflow-hidden bg-film">
+    <span
+      className={`block bg-mount ring-1 ring-inset ring-rule ${
+        large ? "p-2 pb-3 sm:p-3 sm:pb-4" : "p-1.5 pb-2 sm:p-2 sm:pb-2.5"
+      }`}
+    >
+      <span
+        className="relative block overflow-hidden bg-film"
+        style={{ aspectRatio: native ? `${slide.w} / ${slide.h}` : "3 / 2" }}
+      >
         <img
           src={full ? fullUrl(slide.file) : thumbUrl(slide.file)}
           alt=""
@@ -22,7 +34,7 @@ export function Mount({
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           fetchPriority={priority ? "high" : "auto"}
-          className="absolute inset-0 h-full w-full object-contain"
+          className={`absolute inset-0 h-full w-full ${native ? "object-cover" : "object-contain"}`}
         />
       </span>
       {slide.date ? (

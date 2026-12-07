@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { SlideGrid } from "@/components/archive/SlideGrid";
+import { ArchiveView } from "@/components/archive/ArchiveView";
 import { fullUrl } from "@/lib/slide-media";
-import { archiveShareSlide, theRoll } from "@/lib/slides";
+import { archiveShareSlide, featuredFrames, theRoll } from "@/lib/slides";
 
 const share = archiveShareSlide();
 const shareWidth = 1600;
@@ -57,8 +57,6 @@ const PLATES = [
 ];
 
 export default function ArchivePage() {
-  const slides = theRoll();
-
   return (
     <>
       <div className="gutter flex items-baseline justify-between gap-4 border-b border-rule py-4">
@@ -67,7 +65,7 @@ export default function ArchivePage() {
       </div>
 
       <div className="gutter pt-8">
-        <SlideGrid slides={slides} />
+        <ArchiveView featured={featuredFrames()} roll={theRoll()} />
       </div>
 
       <section className="gutter pt-20 sm:pt-24">

@@ -1,3 +1,4 @@
+import featuredIds from "@/data/featured.json";
 import manifest from "@/data/slides.json";
 import type { Frame, Slide } from "@/lib/slide-media";
 
@@ -20,22 +21,43 @@ function frameOf(slide: Slide): Frame {
   };
 }
 
-const FEATURED_IDS = ["b11-26", "b12-76", "b6-12", "b14-21", "b12-201"] as const;
+/**
+ * Homepage shop row, van first. Separate from the archive collage so editing
+ * data/featured.json does not rearrange the front of the shop.
+ */
+const SHOP_ROW = ["b11-26", "b12-76", "b6-12", "b14-21", "b12-201"] as const;
 
-/** Van first, then the four shop slides Mitchell asked to put on the front. */
-export function featuredSlides(): Frame[] {
-  return FEATURED_IDS.map((id) => {
+const featuredOrder = featuredIds as string[];
+
+function framesFor(ids: readonly string[]): Frame[] {
+  return ids.map((id) => {
     const slide = slides.find((item) => item.id === id);
-    if (!slide) throw new Error(`Missing featured slide ${id}`);
+    if (!slide) throw new Error(`Missing slide ${id}`);
     return frameOf(slide);
   });
 }
 
-/** Dated mounts in order, then the ones that were never dated. */
+/** Van first, then the four shop slides on the homepage. */
+export function featuredSlides(): Frame[] {
+  return framesFor(SHOP_ROW);
+}
+
+/** Archive collage. Order is data/featured.json: van first, shop slides mixed through the family. */
+export function featuredFrames(): Frame[] {
+  const unique = new Set(featuredOrder);
+  if (unique.size !== featuredOrder.length) {
+    throw new Error("Duplicate id in data/featured.json");
+  }
+  return framesFor(featuredOrder);
+}
+
+/** Dated mounts in order, then the ones never dated. Featured frames are left out. */
 export function theRoll(): Frame[] {
+  const skip = new Set(featuredOrder);
   const dated: { frame: Frame; key: string; index: number }[] = [];
   const undated: Frame[] = [];
   slides.forEach((slide, index) => {
+    if (skip.has(slide.id)) return;
     const frame = frameOf(slide);
     if (slide.date) dated.push({ frame, key: slide.date, index });
     else undated.push(frame);
