@@ -23,7 +23,27 @@ export function ProductCard({
           className="well aspect-[4/5] !bg-paper"
           style={product.ground ? { background: product.ground } : undefined}
         >
-          {product.ground ? (
+          {product.views?.length ? (
+            <>
+              <Image
+                src={product.images.front}
+                alt={product.name}
+                fill
+                sizes={sizes}
+                priority={priority}
+                className="object-contain transition-opacity duration-500 lg:group-hover:opacity-0"
+              />
+              {product.images.angle !== product.images.front && (
+                <Image
+                  src={product.images.angle}
+                  alt=""
+                  fill
+                  sizes={sizes}
+                  className="object-contain opacity-0 transition-opacity duration-500 lg:group-hover:opacity-100"
+                />
+              )}
+            </>
+          ) : product.ground ? (
             <div className="absolute inset-6">
               <Image
                 src={product.images.front}
@@ -44,7 +64,7 @@ export function ProductCard({
             className="object-cover transition-opacity duration-500 group-hover:opacity-0"
           />
           )}
-          {!product.ground && product.images.angle !== product.images.front && (
+          {!product.views?.length && !product.ground && product.images.angle !== product.images.front && (
           <Image
             src={product.images.angle}
             alt=""

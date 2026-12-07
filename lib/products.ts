@@ -1,7 +1,9 @@
+import { COLLECTION } from "./collection";
+
 /**
- * Apparel stays in lib/apparel.ts. It is not part of the live catalog while
- * the Family Archive Collection replaces that lineup. Do not spread it into
- * PRODUCTS until those pieces are ready to sell.
+ * The earlier on-demand lineup stays in lib/apparel.ts and is not for sale.
+ * The Family Archive Collection in lib/collection.ts is the clothing on the
+ * shop. Do not spread APPAREL into PRODUCTS.
  */
 
 /**
@@ -29,6 +31,8 @@
 
 export type FulfillmentProvider = "printful" | "apliiq" | "manual";
 
+export type Audience = "men" | "women" | "unisex";
+
 export type Fulfillment = {
   provider: FulfillmentProvider;
   /** Blank the supplier will embroider. Not a description of the sample photo. */
@@ -55,8 +59,14 @@ export type Product = {
   slug: string;
   name: string;
   no: string;
-  /** Hats are the default. Apparel is the on-demand clothing and objects. */
+  /** Hats are the default. Apparel is clothing. */
   kind?: "hat" | "apparel";
+  /** Who the piece is cut for. Unisex appears under Men and under Women. */
+  audience?: Audience;
+  /** Offered sizes. Hats are one size and leave this empty. */
+  sizes?: string[];
+  /** Studio views, front first. The second view is the hover image. */
+  views?: string[];
   price: number;
   blank: string | null;
   color: string;
@@ -407,7 +417,10 @@ const HATS: Product[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = HATS.map((product) => ({ ...product, kind: "hat" as const }));
+export const PRODUCTS: Product[] = [
+  ...COLLECTION,
+  ...HATS.map((product) => ({ ...product, kind: "hat" as const })),
+];
 
 export const bySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 

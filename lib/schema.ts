@@ -17,7 +17,7 @@ export function storeJsonLd() {
       addressCountry: "US",
     },
     description:
-      "Hats carrying the mark of Dorothy's Flower Shop, made to order in Glassboro, New Jersey.",
+      "Dorothy's Flower Shop in Glassboro, New Jersey. Hats and the Family Archive Collection, made to order.",
   };
 }
 
@@ -27,7 +27,7 @@ export function productJsonLd(p: Product) {
     "@type": "Product",
     name: p.name,
     description: p.short,
-    image: [p.images.front, p.images.angle].map((src) => `${SITE}${src}`),
+    image: (p.views?.length ? p.views : [p.images.front, p.images.angle]).map((src) => `${SITE}${src}`),
     sku: p.fulfillment.sku,
     color: p.color,
     brand: { "@type": "Brand", name: "Dorothy's Flower Shop" },
@@ -82,7 +82,7 @@ export function breadcrumbJsonLd(p: Product) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-      { "@type": "ListItem", position: 2, name: "Hats", item: `${SITE}/shop` },
+      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE}/shop` },
       { "@type": "ListItem", position: 3, name: p.name, item: `${SITE}/shop/${p.slug}` },
     ],
   };

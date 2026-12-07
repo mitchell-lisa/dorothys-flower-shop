@@ -1,20 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PRODUCTS, productKind } from "@/lib/products";
+import { PRODUCTS, productKind, type Product } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
   title: "Shop",
-  description: "Hats from Dorothy's Flower Shop, made to order.",
+  description: "The Family Archive Collection, and the hats. Made to order.",
   path: "/shop",
-  image: "/product/the-marine-front.webp",
+  image: "/collection/the-waxed-field-jacket-1.webp",
 });
 
 const FILTERS = [
   { href: "/shop", id: "all", label: "All" },
-  { href: "/shop?kind=hats", id: "hat", label: "Hats" },
+  { href: "/shop?kind=men", id: "men", label: "Men" },
+  { href: "/shop?kind=women", id: "women", label: "Women" },
+  { href: "/shop?kind=hats", id: "hats", label: "Hats" },
 ] as const;
+
+type FilterId = (typeof FILTERS)[number]["id"];
+
+function shown(product: Product, filter: FilterId) {
+  if (filter === "hats") return productKind(product) === "hat";
+  if (filter === "men") return product.audience === "men" || product.audience === "unisex";
+  if (filter === "women") return product.audience === "women" || product.audience === "unisex";
+  return true;
+}
 
 export default async function ShopPage({
   searchParams,
@@ -22,8 +33,9 @@ export default async function ShopPage({
   searchParams: Promise<{ kind?: string }>;
 }) {
   const { kind } = await searchParams;
-  const active = kind === "hats" ? "hat" : "all";
-  const list = PRODUCTS.filter((product) => productKind(product) === "hat" && (active === "all" || productKind(product) === active));
+  const active: FilterId =
+    kind === "men" || kind === "women" || kind === "hats" ? kind : "all";
+  const list = PRODUCTS.filter((product) => shown(product, active));
 
   return (
     <div className="pt-[52px]">
@@ -41,7 +53,7 @@ export default async function ShopPage({
         ))}
       </div>
 
-      <ul className="gutter mt-3 grid grid-cols-2 gap-x-3 gap-y-10 pb-24 lg:grid-cols-4">
+      <ul className="gutter mt-6 grid grid-cols-2 gap-x-3 gap-y-12 pb-28 lg:mt-8 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-16">
         {list.map((product, index) => (
           <li key={product.slug}>
             <ProductCard

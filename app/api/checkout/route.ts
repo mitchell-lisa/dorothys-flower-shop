@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 async function createCheckout(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
 
-  let lines: { slug: string; qty: number; color?: string }[] = [];
+  let lines: { slug: string; qty: number; color?: string; size?: string }[] = [];
   try {
     const body = await req.json();
     lines = Array.isArray(body?.lines) ? body.lines : [];
@@ -45,6 +45,7 @@ async function createCheckout(req: Request) {
       product,
       qty: Math.max(1, Math.min(10, Number(line.qty) || 1)),
       color: typeof line.color === "string" ? line.color : undefined,
+      size: typeof line.size === "string" ? line.size : undefined,
     }];
   });
 
@@ -59,7 +60,12 @@ async function createCheckout(req: Request) {
   const origin = checkoutOrigin(req.url);
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const shipping = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
-  const meta = metadataForLines(items.map((item) => ({ slug: item.product.slug, qty: item.qty, color: item.color })));
+  const meta = metadataForLines(items.map((item) => ({
+    slug: item.product.slug,
+    qty: item.qty,
+    color: item.color,
+    size: item.size,
+  })));
 
   const form = new URLSearchParams();
   form.set("mode", "payment");
@@ -80,7 +86,7 @@ async function createCheckout(req: Request) {
     form.set(`line_items[${index}][price_data][product_data][name]`, item.product.name);
     form.set(
       `line_items[${index}][price_data][product_data][description]`,
-      [item.product.blank, item.product.color, fulfillment.blankModel].filter(Boolean).join(", "),
+      [item.size, item.product.color].filter(Boolean).join(", "),
     );
     form.set(
       `line_items[${index}][price_data][product_data][images][0]`,
