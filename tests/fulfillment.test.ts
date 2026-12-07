@@ -377,7 +377,9 @@ test("shopper copy has no provider leaks or dash characters", () => {
   }
   for (const root of roots) walk(root);
   files.push("README.md");
-  const banned = ["\u2014", "\u2013", "&mdash;", "&ndash;", "colour", "colours", "centred", "modernised", "neighbour"];
+  const em = String.fromCodePoint(0x2014);
+  const en = String.fromCodePoint(0x2013);
+  const banned = [em, en, "&" + "mdash;", "&" + "ndash;", "colour", "colours", "centred", "modernised", "neighbour"];
   for (const file of files) {
     const text = readFileSync(file, "utf8");
     for (const token of banned) {
