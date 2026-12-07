@@ -14,9 +14,6 @@ export function Footer() {
               <li>
                 <Link href="/shop?kind=hats" className="link-quiet">Hats</Link>
               </li>
-              <li>
-                <Link href="/lookbook" className="link-quiet">Volume One</Link>
-              </li>
             </ul>
           </nav>
 
@@ -24,7 +21,7 @@ export function Footer() {
             <h2 className="label text-mute">Explore</h2>
             <ul className="mt-3 space-y-1.5">
               <li><Link href="/about" className="link-quiet">The story</Link></li>
-              <li><Link href="/archive" className="link-quiet">The archive</Link></li>
+              <li><Link href="/archive" className="link-quiet">Archive</Link></li>
               <li><Link href="/garden" className="link-quiet">The garden</Link></li>
               <li>
                 <Link href="/gnocchi" className="link-quiet">Pop-Pop&rsquo;s gnocchi</Link>

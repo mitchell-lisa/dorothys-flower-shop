@@ -13,8 +13,7 @@ const SHOP = [
 
 const EXPLORE = [
   { href: "/about", label: "The story" },
-  { href: "/lookbook", label: "Volume One" },
-  { href: "/archive", label: "The archive" },
+  { href: "/archive", label: "Archive" },
   { href: "/garden", label: "The garden" },
   { href: "/gnocchi", label: "Pop-Pop's gnocchi" },
   { href: "/shipping", label: "Shipping & returns" },
@@ -84,23 +83,16 @@ export function Header() {
 
           <Link
             href="/"
-            aria-label={path === "/" ? undefined : "Dorothy's Flower Shop, home"}
-            className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center ${
-              path === "/" ? "" : "label whitespace-nowrap"
-            }`}
+            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center"
           >
-            {path === "/" ? (
-              <Image
-                src={clear ? "/brand/wordmark-white.png" : "/brand/wordmark-ink.png"}
-                alt="Dorothy's Flower Shop"
-                width={2028}
-                height={484}
-                priority
-                className="h-[15px] w-auto sm:h-[18px]"
-              />
-            ) : (
-              "Dorothy\u2019s Flower Shop"
-            )}
+            <Image
+              src={clear ? "/brand/wordmark-white.png" : "/brand/wordmark-ink.png"}
+              alt="Dorothy's Flower Shop"
+              width={2028}
+              height={484}
+              priority
+              className="h-[15px] w-auto sm:h-[18px]"
+            />
           </Link>
 
           <button onClick={() => setOpen(true)} className="label link-quiet">

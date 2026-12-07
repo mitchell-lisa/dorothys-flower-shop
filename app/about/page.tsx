@@ -35,9 +35,8 @@ export default function AboutPage() {
           className="object-cover"
         />
       </section>
-      <div className="gutter flex items-baseline justify-between gap-4 py-3">
+      <div className="gutter py-3">
         <h1 className="label">The story</h1>
-        <p className="label text-mute">55 North Main Street, Glassboro</p>
       </div>
 
       {/* the text */}
@@ -73,25 +72,6 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
-
-      {/* five things, a plain row of small type */}
-      <section className="gutter pt-16 sm:pt-24">
-        <h2 className="label border-b border-line pb-3">Five things kept</h2>
-        <dl className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {[
-            ["Heritage", "A name carried forward on purpose. Not preserved behind glass, kept in use."],
-            ["Craft", "Flowers cut by hand. Bouquets built from instinct. Work done well because the work mattered."],
-            ["Care", "Care for the customer, the room, the small details. The kind that doesn't ask to be noticed."],
-            ["Memory", "Old photographs. Handwritten receipts. The smell of cut stems and damp paper."],
-            ["Home", "A neighborhood place. A family place. A door that closed gently behind you and meant something."],
-          ].map(([t, d]) => (
-            <div key={t}>
-              <dt className="label">{t}</dt>
-              <dd className="mt-2 text-mute">{d}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* now */}
