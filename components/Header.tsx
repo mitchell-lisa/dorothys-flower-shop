@@ -14,7 +14,7 @@ const EXPLORE = [
   { href: "/about", label: "The story" },
   { href: "/archive", label: "The archive" },
   { href: "/garden", label: "The garden" },
-  { href: "/gnocchi", label: "Pop–Pop's gnocchi" },
+  { href: "/gnocchi", label: "Pop-Pop's gnocchi" },
   { href: "/shipping", label: "Shipping & returns" },
 ];
 

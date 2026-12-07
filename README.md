@@ -6,7 +6,7 @@ The shop's website and storefront. Next.js 16 (App Router) + Tailwind, deployed 
 
 ## The two things you'll actually want to change
 
-### 1. Prices, stock, and copy — `lib/products.ts`
+### 1. Prices, stock, and copy: `lib/products.ts`
 
 Everything about the hats lives in one file. Each hat is one object:
 
@@ -14,7 +14,7 @@ Everything about the hats lives in one file. Each hat is one object:
 {
   slug: "the-marine",       // the URL: /shop/the-marine
   name: "The Marine",
-  price: 38,                // ← whole US dollars. PLACEHOLDER — set your real price.
+  price: 38,                // ← whole US dollars. PLACEHOLDER. Set your real price.
   inStock: true,            // ← false greys out the buy button and shows "Sold out"
   ...
 }
@@ -30,7 +30,7 @@ export const SHIPPING_FLAT = 6;
 export const FREE_SHIPPING_OVER = 100;
 ```
 
-### 2. Turning on real checkout — one environment variable
+### 2. Turning on real checkout: one environment variable
 
 Checkout is wired to Stripe Checkout and is **off** until you give it a key. Right now
 the button returns a polite "not switched on yet" message.
@@ -46,7 +46,7 @@ That's it. Line items are built from `lib/products.ts` at request time, so you n
 have to create products inside Stripe or keep two catalogues matching. Shipping and
 US/Canada address collection are already configured in `app/api/checkout/route.ts`.
 
-**Optional — the mailing list.** The signup form validates and thanks people out of the
+**Optional: the mailing list.** The signup form validates and thanks people out of the
 box but doesn't store anything. Set `BUTTONDOWN_API_KEY` to have it write to Buttondown,
 or swap the `fetch` in `app/api/subscribe/route.ts` for whatever list you use.
 
@@ -55,8 +55,8 @@ or swap the `fetch` in `app/api/subscribe/route.ts` for whatever list you use.
 ## Adding a hat
 
 1. Drop two images into `public/product/`, named for the slug:
-   - `<slug>-front.webp` — straight on
-   - `<slug>-angle.webp` — three-quarter
+   - `<slug>-front.webp`: straight on
+   - `<slug>-angle.webp`: three-quarter
 
    Both are 1000x1250 on pure white, with the cap 680px wide, its left edge at
    x=160 and its bottom at y=872. Every shot in the catalogue sits on that grid,
@@ -110,8 +110,8 @@ code changes.
 
 ## Things left open
 
-- **Prices are placeholders** ($38–$42). Set your own in `lib/products.ts`.
-- **`RI`** — the name is carried over from the original artwork file. The copy
+- **Prices are placeholders** ($38-$42). Set your own in `lib/products.ts`.
+- **`RI`**: the name is carried over from the original artwork file. The copy
   deliberately doesn't claim what the initials stand for; say the word and it gets
   rewritten or renamed.
 - Stripe is configured for US and Canada shipping addresses only. Widen the
