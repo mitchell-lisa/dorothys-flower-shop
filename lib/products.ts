@@ -1,4 +1,8 @@
-import { APPAREL } from "./apparel";
+/**
+ * Apparel stays in lib/apparel.ts. It is not part of the live catalog while
+ * the Family Archive Collection replaces that lineup. Do not spread it into
+ * PRODUCTS until those pieces are ready to sell.
+ */
 
 /**
  * The shop.
@@ -403,10 +407,7 @@ const HATS: Product[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = [
-  ...HATS.map((product) => ({ ...product, kind: "hat" as const })),
-  ...APPAREL,
-];
+export const PRODUCTS: Product[] = HATS.map((product) => ({ ...product, kind: "hat" as const }));
 
 export const bySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 

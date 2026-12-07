@@ -15,9 +15,6 @@ export function Footer() {
                 <Link href="/shop?kind=hats" className="link-quiet">Hats</Link>
               </li>
               <li>
-                <Link href="/shop?kind=clothing" className="link-quiet">Clothing</Link>
-              </li>
-              <li>
                 <Link href="/lookbook" className="link-quiet">Volume One</Link>
               </li>
             </ul>

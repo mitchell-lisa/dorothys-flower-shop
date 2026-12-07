@@ -19,7 +19,16 @@ export const runtime = "nodejs";
  * see the shop-closed line and never an internal error.
  */
 export async function POST(req: Request) {
-  const key = process.env.STRIPE_SECRET_KEY;
+  try {
+    return await createCheckout(req);
+  } catch {
+    console.error(JSON.stringify({ event: "checkout_failed" }));
+    return NextResponse.json({ error: CHECKOUT_UNAVAILABLE_MESSAGE, code: "unavailable" }, { status: 500 });
+  }
+}
+
+async function createCheckout(req: Request) {
+  const key = process.env.STRIPE_SECRET_KEY?.trim();
 
   let lines: { slug: string; qty: number; color?: string }[] = [];
   try {

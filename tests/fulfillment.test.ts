@@ -27,6 +27,7 @@ import {
   verifyStripeSignature,
   type SessionLike,
 } from "../lib/fulfillment.ts";
+import { APPAREL } from "../lib/apparel.ts";
 import { PRODUCTS } from "../lib/products.ts";
 
 const env: Record<string, string | undefined> = {
@@ -54,22 +55,21 @@ const session: SessionLike = {
   ]),
 };
 
-test("catalog keeps eleven hats and the phase one apparel", () => {
-  const hats = PRODUCTS.filter((product) => product.kind !== "apparel");
-  const apparel = PRODUCTS.filter((product) => product.kind === "apparel");
-  assert.equal(hats.length, 11);
-  assert.equal(apparel.length, 9);
-  for (const product of PRODUCTS) {
+test("catalog lists eleven hats and keeps apparel data off the shop", () => {
+  assert.equal(PRODUCTS.length, 11);
+  assert.equal(PRODUCTS.some((product) => product.kind === "apparel"), false);
+  assert.equal(APPAREL.length, 9);
+  for (const product of [...PRODUCTS, ...APPAREL]) {
     assert.ok(product.fulfillment.provider);
     assert.ok(product.fulfillment.variantEnv);
     assert.ok(product.fulfillment.sku);
   }
-  const ticket = PRODUCTS.find((product) => product.slug === "delivery-ticket-tee");
+  const ticket = APPAREL.find((product) => product.slug === "delivery-ticket-tee");
   assert.equal(ticket?.price, 52);
   assert.equal(ticket?.fulfillment.printfulProductId, "586");
-  assert.equal(PRODUCTS.find((product) => product.slug === "shop-chore-coat")?.purchasable, false);
-  assert.equal(PRODUCTS.find((product) => product.slug === "shop-rugby")?.purchasable, false);
-  assert.equal(PRODUCTS.find((product) => product.slug === "carnation-bandana")?.purchasable, false);
+  assert.equal(APPAREL.find((product) => product.slug === "shop-chore-coat")?.purchasable, false);
+  assert.equal(APPAREL.find((product) => product.slug === "shop-rugby")?.purchasable, false);
+  assert.equal(APPAREL.find((product) => product.slug === "carnation-bandana")?.purchasable, false);
   assert.equal(PRODUCTS.find((product) => product.slug === "water-your-flowers")?.fulfillment.provider, "apliiq");
 });
 

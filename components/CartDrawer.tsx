@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { Newsletter } from "./Newsletter";
 import { useDialogFocus } from "./useDialogFocus";
-import { safeShopperMessage, SHOP_CLOSED_MESSAGE } from "@/lib/copy";
+import { CHECKOUT_UNAVAILABLE_MESSAGE, safeShopperMessage, SHOP_CLOSED_MESSAGE } from "@/lib/copy";
 import { money, SHIPPING_FLAT, FREE_SHIPPING_OVER } from "@/lib/products";
 
 export function CartDrawer() {
@@ -39,16 +39,17 @@ export function CartDrawer() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ lines: detailed.map((d) => ({ slug: d.product.slug, qty: d.qty, color: d.color })) }),
       });
-      const data = await res.json();
-      if (data.url) {
+      const data = await res.json().catch(() => null);
+      if (data && typeof data.url === "string" && data.url) {
         window.location.href = data.url;
         return;
       }
-      const message = safeShopperMessage(data.error);
-      setClosed(data.code === "closed" || message === SHOP_CLOSED_MESSAGE);
-      setErr(data.code === "closed" ? SHOP_CLOSED_MESSAGE : message);
+      const message = safeShopperMessage(data?.error);
+      const closed = data?.code === "closed" || message === SHOP_CLOSED_MESSAGE;
+      setClosed(closed);
+      setErr(closed ? SHOP_CLOSED_MESSAGE : message);
     } catch {
-      setErr("Could not reach the checkout. Please try again.");
+      setErr(CHECKOUT_UNAVAILABLE_MESSAGE);
     }
     setBusy(false);
   }

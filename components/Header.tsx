@@ -9,7 +9,6 @@ import { useDialogFocus } from "./useDialogFocus";
 
 const SHOP = [
   { href: "/shop?kind=hats", label: "Hats" },
-  { href: "/shop?kind=clothing", label: "Clothing" },
 ];
 
 const EXPLORE = [

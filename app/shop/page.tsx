@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
   title: "Shop",
-  description: "Hats and clothing from Dorothy's Flower Shop, made to order.",
+  description: "Hats from Dorothy's Flower Shop, made to order.",
   path: "/shop",
   image: "/product/the-marine-front.webp",
 });
@@ -14,7 +14,6 @@ export const metadata: Metadata = pageMeta({
 const FILTERS = [
   { href: "/shop", id: "all", label: "All" },
   { href: "/shop?kind=hats", id: "hat", label: "Hats" },
-  { href: "/shop?kind=clothing", id: "apparel", label: "Clothing" },
 ] as const;
 
 export default async function ShopPage({
@@ -23,8 +22,8 @@ export default async function ShopPage({
   searchParams: Promise<{ kind?: string }>;
 }) {
   const { kind } = await searchParams;
-  const active = kind === "clothing" ? "apparel" : kind === "hats" ? "hat" : "all";
-  const list = PRODUCTS.filter((product) => active === "all" || productKind(product) === active);
+  const active = kind === "hats" ? "hat" : "all";
+  const list = PRODUCTS.filter((product) => productKind(product) === "hat" && (active === "all" || productKind(product) === active));
 
   return (
     <div className="pt-[52px]">
