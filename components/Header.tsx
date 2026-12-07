@@ -86,18 +86,18 @@ export function Header() {
           <Link
             href="/"
             aria-label={path === "/" ? undefined : "Dorothy's Flower Shop, home"}
-            className={`absolute left-1/2 flex -translate-x-1/2 items-center ${
-              path === "/" ? "max-w-[calc(100vw-13rem)]" : "label whitespace-nowrap"
+            className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center ${
+              path === "/" ? "" : "label whitespace-nowrap"
             }`}
           >
             {path === "/" ? (
               <Image
-                src={clear ? "/brand/wordmark-cream.png" : "/brand/wordmark-ink.png"}
+                src={clear ? "/brand/wordmark-white.png" : "/brand/wordmark-ink.png"}
                 alt="Dorothy's Flower Shop"
                 width={2028}
                 height={484}
                 priority
-                className="h-auto w-[min(11rem,calc(100vw-13rem))]"
+                className="h-[15px] w-auto sm:h-[18px]"
               />
             ) : (
               "Dorothy\u2019s Flower Shop"
