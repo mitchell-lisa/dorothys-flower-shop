@@ -7,8 +7,8 @@ import { Mount } from "./Mount";
 import { SlideGrid } from "./SlideGrid";
 
 /**
- * The van sits alone, centered. Everything after it — the rest of the
- * featured picks, then the roll — is one grid of identical tiles. The
+ * The van sits alone, centered. Everything after it, the rest of the
+ * featured picks, then the roll, is one grid of identical tiles. The
  * lightbox walks that same order.
  */
 export function ArchiveView({

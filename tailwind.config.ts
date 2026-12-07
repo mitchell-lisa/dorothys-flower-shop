@@ -13,7 +13,7 @@ const config: Config = {
         paper: "#FFFFFF",
         bone: "#F4F4F2", // image wells, section bands
         ink: "#111111",
-        mute: "#767676", // 4.54:1 on paper — AA for body text
+        mute: "#767676", // 4.54:1 on paper. AA for body text
         line: "#E3E3E0",
         /* The slide archive only. Warm plaster, a cardboard mount, a warm rule. */
         plaster: "#F3EFE6",

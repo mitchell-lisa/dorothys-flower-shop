@@ -15,14 +15,13 @@ export default function AboutPage() {
   return (
     <div className="pt-[52px]">
       {/* full-bleed opener */}
-      <section className="relative h-[70vh] min-h-[420px] w-full bg-bone">
-        <Image
-          src="/archive/family-photo.webp"
-          alt="A photograph of the family"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
+      <section className="w-full bg-bone">
+        <img
+          src="https://vl5nrumgart783fg.public.blob.vercel-storage.com/archive/full/undated_canoe-trip_men-standing-driveway-yellow-house_33.jpg"
+          alt="A couple standing together on a wooden dock in front of a yellow house."
+          width={1600}
+          height={1033}
+          className="block h-auto w-full"
         />
       </section>
       <div className="gutter flex items-baseline justify-between gap-4 py-3">
@@ -37,7 +36,7 @@ export default function AboutPage() {
           <div className="prose-quiet mt-6 text-mute">
             <p>
               Long before any of this, it was just a small place on a small street, where my
-              grandmother &mdash; we called her Mom&nbsp;Mom &mdash; arranged roses, gladiolus
+              grandmother, we called her Mom&nbsp;Mom, arranged roses, gladiolus
               and carnations into something worth taking home.
             </p>
             <p>
@@ -65,20 +64,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* the old country, as it looks now, no towns named, same rule as the plates */}
-      <section className="pt-16 sm:pt-24">
-        <div className="relative h-[60vh] min-h-[360px] w-full bg-bone">
-          <Image
-            src="/editorial/steps-wide.webp"
-            alt="Café tables and chairs set out on a wide stone staircase"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <p className="gutter py-3 label text-mute">The old country, as it looks now</p>
-      </section>
-
       {/* the sign, at size, with a caption and nothing else */}
       <section className="pt-16 sm:pt-24">
         <div className="well flex h-[60vh] min-h-[360px] w-full items-center justify-center">
@@ -93,7 +78,7 @@ export default function AboutPage() {
           </div>
         </div>
         <p className="gutter py-3 label text-mute">
-          Plate I &mdash; the sign, 55 North Main Street
+          Plate I: the sign, 55 North Main Street
         </p>
       </section>
 
@@ -116,27 +101,13 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      {/* summer, kept */}
-      <section className="pt-16 sm:pt-24">
-        <div className="relative h-[52vh] min-h-[320px] w-full bg-bone">
-          <Image
-            src="/editorial/umbrellas-wide.webp"
-            alt="Rows of yellow beach umbrellas under a deep blue sky"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <p className="gutter py-3 label text-mute">Summer, kept</p>
-      </section>
-
       {/* now */}
-      <section className="gutter py-20 sm:py-28">
+      <section className="gutter pb-20 pt-16 sm:pb-28 sm:pt-24">
         <div className="max-w-text">
           <p className="label">And now</p>
           <p className="mt-5 text-mute">
             Dorothy&rsquo;s isn&rsquo;t only a memory. It&rsquo;s a way of making things. Going
-            forward, the shop becomes a small world of its own &mdash; flowers, objects,
+            forward, the shop becomes a small world of its own: flowers, objects,
             clothing and writing, each one made the way Mom&nbsp;Mom would have made it:
             carefully, honestly, and only if it deserved to exist.
           </p>

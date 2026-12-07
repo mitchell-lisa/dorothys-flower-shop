@@ -23,7 +23,7 @@ export function Footer() {
               <li><Link href="/garden" className="link-quiet">The garden</Link></li>
               <li>
                 <Link href="/gnocchi" className="link-quiet">
-                  Pop&ndash;Pop&rsquo;s gnocchi
+                  Pop-Pop&rsquo;s gnocchi
                 </Link>
               </li>
               <li><Link href="/shipping" className="link-quiet">Shipping &amp; returns</Link></li>
@@ -37,7 +37,7 @@ export function Footer() {
               <br />
               Glassboro, New Jersey
               <br />
-              881&ndash;6905
+              881-6905
             </address>
           </div>
 

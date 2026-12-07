@@ -4,7 +4,7 @@ import type { Frame, Slide } from "@/lib/slide-media";
 
 /**
  * Server-side index of the family slides. Do not import this from a client
- * component — it pulls in the whole manifest. The page receives frames only:
+ * component. It pulls in the whole manifest. The page receives frames only:
  * id, date, file, size. Captions, categories, and events stay in the file.
  */
 

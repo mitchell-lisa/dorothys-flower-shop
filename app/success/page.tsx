@@ -11,7 +11,7 @@ export default function SuccessPage() {
       <p className="label">Order received</p>
       <p className="mt-5 max-w-text text-mute">
         A receipt is on its way to your inbox. We pack and post from New Jersey, usually
-        within two working days &mdash; you&rsquo;ll get a note when it goes out.
+        within two working days. You&rsquo;ll get a note when it goes out.
       </p>
       <Link href="/shop" className="btn btn-ghost mt-8">Back to the shop</Link>
     </div>

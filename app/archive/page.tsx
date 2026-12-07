@@ -61,7 +61,7 @@ export default function ArchivePage() {
     <>
       <div className="gutter flex items-baseline justify-between gap-4 border-b border-rule py-4">
         <h1 className="label">The archive</h1>
-        <p className="label shrink-0 text-mute">1968–1981</p>
+        <p className="label shrink-0 text-mute">1968-1981</p>
       </div>
 
       <div className="gutter pt-8">

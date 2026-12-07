@@ -58,7 +58,7 @@ export default function ShippingPage() {
       </div>
 
       <p className="gutter max-w-text py-20 text-mute">
-        Anything else, call the number on the sign &mdash; or just{" "}
+        Anything else, call the number on the sign, or just{" "}
         <Link href="/shop" className="link-on">go look at the hats</Link>.
       </p>
     </div>

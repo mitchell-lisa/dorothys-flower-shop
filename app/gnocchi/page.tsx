@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Pop–Pop's Gnocchi",
+  title: "Pop-Pop's Gnocchi",
   description:
     "Ricotta cheese gnocchi, in Pop-Pop's handwriting, the family recipe, kept on the site the way the plates are kept.",
 };
@@ -35,7 +35,7 @@ export default function GnocchiPage() {
   return (
     <div className="pt-[52px]">
       <div className="gutter flex items-baseline justify-between gap-4 border-b border-line py-4">
-        <h1 className="label">Pop&ndash;Pop&rsquo;s gnocchi</h1>
+        <h1 className="label">Pop-Pop&rsquo;s gnocchi</h1>
         <p className="label text-mute">Ricotta cheese gnocchi</p>
       </div>
 
