@@ -21,12 +21,6 @@ function frameOf(slide: Slide): Frame {
   };
 }
 
-/**
- * Homepage shop row, van first. Separate from the archive collage so editing
- * data/featured.json does not rearrange the front of the shop.
- */
-const SHOP_ROW = ["b11-26", "b12-76", "b6-12", "b14-21", "b12-201"] as const;
-
 const featuredOrder = featuredIds as string[];
 
 function framesFor(ids: readonly string[]): Frame[] {
@@ -37,12 +31,7 @@ function framesFor(ids: readonly string[]): Frame[] {
   });
 }
 
-/** Van first, then the four shop slides on the homepage. */
-export function featuredSlides(): Frame[] {
-  return framesFor(SHOP_ROW);
-}
-
-/** Archive collage. Order is data/featured.json: van first, shop slides mixed through the family. */
+/** Archive order. The first id is the van, alone on the top row. */
 export function featuredFrames(): Frame[] {
   const unique = new Set(featuredOrder);
   if (unique.size !== featuredOrder.length) {

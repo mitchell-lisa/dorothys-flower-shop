@@ -7,8 +7,9 @@ import { Mount } from "./Mount";
 import { SlideGrid } from "./SlideGrid";
 
 /**
- * One sequence: the featured collage, then the rest of the roll. The lightbox
- * walks both, in that order.
+ * The van sits alone, centered. Everything after it — the rest of the
+ * featured picks, then the roll — is one grid of identical tiles. The
+ * lightbox walks that same order.
  */
 export function ArchiveView({
   featured,
@@ -17,8 +18,10 @@ export function ArchiveView({
   featured: Frame[];
   roll: Frame[];
 }) {
+  const van = featured[0];
+  const rest = [...featured.slice(1), ...roll];
   const slides = useRef<Frame[]>([]);
-  slides.current = [...featured, ...roll];
+  slides.current = van ? [van, ...rest] : rest;
   const [open, setOpen] = useState<number | null>(null);
   const didUrl = useRef(false);
 
@@ -45,33 +48,27 @@ export function ArchiveView({
     if (index >= 0) setOpen(index);
   }, [featured, roll]);
 
-  const rollFrom = open !== null && open >= featured.length ? open - featured.length : null;
+  const restFrom = open !== null && open > 0 ? open - 1 : null;
 
   return (
     <>
-      <ul className="grid grid-cols-2 items-start gap-x-3 gap-y-10 sm:grid-cols-6 sm:gap-x-4 sm:gap-y-12">
-        {plan(featured).map(({ slide, span, hero }, i) => (
-          <li key={slide.id} className={cellClass(span)}>
-            <div className={hero ? "mx-auto w-full max-w-3xl" : undefined}>
-              <button
-                type="button"
-                onClick={() => choose(i)}
-                aria-label={slide.date ?? "Slide"}
-                className="block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                <Mount slide={slide} native large priority={hero} />
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <div className="my-14 border-t border-rule sm:my-16" />
+      {van ? (
+        <div className="mx-auto mb-8 w-1/2 sm:mb-10 sm:w-1/3 lg:w-1/4">
+          <button
+            type="button"
+            onClick={() => choose(0)}
+            aria-label={van.date ?? "Slide"}
+            className="block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            <Mount slide={van} priority />
+          </button>
+        </div>
+      ) : null}
 
       <SlideGrid
-        slides={roll}
-        onOpen={(index) => choose(featured.length + index)}
-        ensureIndex={rollFrom}
+        slides={rest}
+        onOpen={(index) => choose(index + 1)}
+        ensureIndex={restFrom}
       />
 
       {open !== null && (
@@ -84,30 +81,4 @@ export function ArchiveView({
       )}
     </>
   );
-}
-
-type Span = 2 | 4 | 6;
-
-/** Van takes the first row. Later spans add up to 6 so each desktop row fills. */
-function plan(frames: Frame[]): { slide: Frame; span: Span; hero: boolean }[] {
-  let cursor = 0;
-  return frames.map((slide, index) => {
-    if (index === 0) {
-      cursor = 0;
-      return { slide, span: 6, hero: true };
-    }
-    const portrait = slide.h > slide.w;
-    const room = cursor === 0 ? 6 : 6 - cursor;
-    let span: Span = 2;
-    if (!portrait && room >= 4 && index % 5 === 3) span = 4;
-    if (span > room) span = 2;
-    cursor = (cursor + span) % 6;
-    return { slide, span, hero: false };
-  });
-}
-
-function cellClass(span: Span): string {
-  if (span === 6) return "col-span-2 sm:col-span-6";
-  if (span === 4) return "col-span-2 sm:col-span-4";
-  return "col-span-1 sm:col-span-2";
 }
