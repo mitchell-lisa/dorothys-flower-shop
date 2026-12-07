@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["", "/shop", "/about", "/lookbook", "/archive", "/garden", "/gnocchi", "/shipping"].map((p) => ({
+  const pages = ["", "/shop", "/about", "/archive", "/garden", "/gnocchi", "/shipping"].map((p) => ({
     url: `${SITE}${p}`,
     lastModified: now,
     priority: p === "" ? 1 : 0.8,
