@@ -59,7 +59,7 @@ test("catalog lists eleven hats, the family archive collection, and keeps the ol
   const hats = PRODUCTS.filter((product) => product.kind !== "apparel");
   const collection = PRODUCTS.filter((product) => product.kind === "apparel");
   assert.equal(hats.length, 11);
-  assert.equal(collection.length, 41);
+  assert.equal(collection.length, 50);
   assert.equal(APPAREL.length, 9);
   for (const product of collection) {
     assert.equal(product.fulfillment.provider, "manual");
@@ -79,6 +79,13 @@ test("catalog lists eleven hats, the family archive collection, and keeps the ol
   assert.equal(blazer?.no, "029");
   assert.equal(collection.find((product) => product.slug === "the-yacht-club-swim-short")?.price, 105);
   assert.equal(collection.find((product) => product.slug === "the-womens-evening-dress")?.name, "The Women's Evening Dress");
+  const daphne = collection.find((product) => product.slug === "the-womens-daphne-dress");
+  assert.equal(daphne?.name, "The Women's Daphne Dress");
+  assert.equal(daphne?.price, 345);
+  assert.equal(daphne?.no, "047");
+  assert.equal(daphne?.audience, "women");
+  assert.equal(collection.find((product) => product.no === "042")?.price, 185);
+  assert.equal(collection.find((product) => product.no === "050")?.name, "The Women's Marigold Jacket");
   assert.equal(collection.some((product) => product.slug.includes("alt")), false);
   const jacket = collection.find((product) => product.slug === "the-waxed-field-jacket");
   assert.ok(jacket);
