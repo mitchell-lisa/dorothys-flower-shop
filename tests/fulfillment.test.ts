@@ -59,16 +59,27 @@ test("catalog lists eleven hats, the family archive collection, and keeps the ol
   const hats = PRODUCTS.filter((product) => product.kind !== "apparel");
   const collection = PRODUCTS.filter((product) => product.kind === "apparel");
   assert.equal(hats.length, 11);
-  assert.equal(collection.length, 20);
+  assert.equal(collection.length, 41);
   assert.equal(APPAREL.length, 9);
   for (const product of collection) {
     assert.equal(product.fulfillment.provider, "manual");
     assert.equal(product.fulfillment.printfulProductId, undefined);
     assert.equal(product.sizes && product.sizes.length > 0, true);
-    assert.equal(product.views && product.views.length >= 4, true);
+    assert.ok(product.views && product.views.length >= 2 && product.views.length <= 3);
+    assert.equal(product.views?.[0].endsWith("-front.webp"), true);
+    assert.equal(product.views?.[1].endsWith("-back.webp"), true);
+    assert.equal(product.images.angle.endsWith("-back.webp"), true);
+    assert.equal(product.views.some((src) => src.includes("detail")), false);
     const copy = [product.short, product.story, product.fit, ...product.details].join(" ");
     assert.equal(copy.includes("\u2014") || copy.includes("\u2013"), false);
   }
+  const blazer = collection.find((product) => product.slug === "the-sunday-blazer");
+  assert.equal(blazer?.name, "The Sunday Blazer");
+  assert.equal(blazer?.price, 395);
+  assert.equal(blazer?.no, "029");
+  assert.equal(collection.find((product) => product.slug === "the-yacht-club-swim-short")?.price, 105);
+  assert.equal(collection.find((product) => product.slug === "the-womens-evening-dress")?.name, "The Women's Evening Dress");
+  assert.equal(collection.some((product) => product.slug.includes("alt")), false);
   const jacket = collection.find((product) => product.slug === "the-waxed-field-jacket");
   assert.ok(jacket);
   const grouped = splitByProvider(itemsFromMetadata(metadataForLines([{ slug: jacket.slug, qty: 1, size: "M" }]), {}));

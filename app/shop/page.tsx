@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta({
   title: "Shop",
   description: "The Family Archive Collection, and the hats. Made to order.",
   path: "/shop",
-  image: "/collection/the-waxed-field-jacket-1.webp",
+  image: "/collection/005-front.webp",
 });
 
 const FILTERS = [
